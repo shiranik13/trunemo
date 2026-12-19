@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% load i18n static %}
-{% block body_class %}public-landing{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'events/landing.css' %}?v=11">{% endblock %}
+{% block body_class %}public-landing invitation-home static-invitation{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'events/invitation-home.css' %}?v=1">
+<script src="{% static 'events/vendor/gsap/gsap.min.js' %}" defer></script>
+<script src="{% static 'events/vendor/gsap/ScrollTrigger.min.js' %}" defer></script>
+<script src="{% static 'events/invitation-home.js' %}?v=1" defer></script>
+{% endblock %}
 {% block guest_navigation %}
     <div class="public-nav">
         <a href="#how-it-works">{% translate "How does it work?" %}</a>
@@ -9,62 +14,153 @@
     </div>
 {% endblock %}
 {% block content %}
-<section class="public-hero">
-    <div class="shell public-grid">
-        <div class="public-copy">
-            <h1>{% translate "Guests and gifts." %}<br><em>{% translate "All in one place." %}</em></h1>
-            <p>{% translate "Create your event, organize your guest list and keep track of monetary gifts. Record who gave what, view totals by currency and export your records to Excel." %}</p>
-            <div class="actions">
-                <a class="button public-yellow" href="{% url 'signup' %}">{% translate "Create account" %}<svg class="icon direction-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-                <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+{# The sealed envelope opens on scroll; its card becomes the hero. #}
+<section class="invite static" id="invite">
+    <div class="invite-line" aria-hidden="true">
+        <span class="caps">Trunemo</span>
+        <svg class="ornament-svg"><use href="#ornament"/></svg>
+    </div>
+
+    <div class="env" id="env">
+        <div class="env-shadow" id="envShadow"></div>
+        <div class="env-back" id="envBack"></div>
+
+        <div class="card" id="card">
+            <div class="card-frame"></div>
+            <svg class="c-sprig tl" aria-hidden="true"><use href="#sprig"/></svg>
+            <svg class="c-sprig br" aria-hidden="true"><use href="#sprig"/></svg>
+            <div class="card-body">
+                <svg class="c-mono" viewBox="0 0 100 100" aria-hidden="true"><use href="#monogram"/></svg>
+                <h1><span class="c-h1">{% translate "Guests and gifts." %}</span><em class="c-script">{% translate "All in one place." %}</em></h1>
+                <svg class="ornament-svg c-orn" aria-hidden="true"><use href="#ornament"/></svg>
+                <div class="c-extra">
+                    <p>{% translate "Create your event, organize your guest list and keep track of monetary gifts. Record who gave what, view totals by currency and export your records to Excel." %}</p>
+                    <div class="c-actions">
+                        <a class="button" href="{% url 'signup' %}">{% translate "Create account" %}</a>
+                        <a class="text-link" href="{% url 'login' %}">{% translate "Log in" %}</a>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="public-art">
-            <span class="public-star" aria-hidden="true">✦</span>
-            {% if current_language == "he" %}
-                <img src="{% static 'events/mascot/home-he.webp' %}?v=2" alt="זה ממש פשוט" width="1470" height="1070" fetchpriority="high">
-            {% elif current_language == "ru" %}
-                <img src="{% static 'events/mascot/home-ru.webp' %}?v=2" alt="Это очень просто!" width="1448" height="1086" fetchpriority="high">
-            {% else %}
-                <img src="{% static 'events/mascot/home-en.webp' %}?v=2" alt="It’s really simple!" width="1448" height="1086" fetchpriority="high">
-            {% endif %}
+
+        <svg class="env-front" id="envFront" viewBox="0 0 155 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="envL" x1="0" x2="1"><stop offset="0" stop-color="#efe8d9"/><stop offset="1" stop-color="#f6f0e3"/></linearGradient>
+                <linearGradient id="envR" x1="1" x2="0"><stop offset="0" stop-color="#ece4d4"/><stop offset="1" stop-color="#f4eee1"/></linearGradient>
+                <linearGradient id="envB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f1eadc"/><stop offset="1" stop-color="#f8f3e8"/></linearGradient>
+            </defs>
+            <path d="M0 0 L77.5 56 L0 100Z" fill="url(#envL)"/>
+            <path d="M155 0 L77.5 56 L155 100Z" fill="url(#envR)"/>
+            <path d="M0 100 L77.5 48 L155 100Z" fill="url(#envB)"/>
+            <path d="M0 100 L77.5 48 L155 100" fill="none" stroke="rgba(59,72,52,.18)" stroke-width=".3"/>
+        </svg>
+
+        <div class="flap" id="flap" aria-hidden="true">
+            <svg class="outside" viewBox="0 0 155 58" preserveAspectRatio="none"><path d="M0 0H155L77.5 58Z" fill="#f3ecdf"/><path d="M0 0L77.5 58 155 0" fill="none" stroke="rgba(59,72,52,.22)" stroke-width=".35"/></svg>
+            <svg class="inside" viewBox="0 0 155 58" preserveAspectRatio="none"><path d="M0 0H155L77.5 58Z" fill="#c8d5bb"/><path d="M8 3H147L77.5 54Z" fill="none" stroke="rgba(59,72,52,.35)" stroke-width=".35"/></svg>
+        </div>
+
+        <div class="seal" id="seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <defs><radialGradient id="wax" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#9fb291"/><stop offset=".6" stop-color="#6f8463"/><stop offset="1" stop-color="#4c5d43"/></radialGradient></defs>
+                <path d="M50 3c6 0 8 4 13 5s10-1 13 3 1 9 4 13 8 5 9 10-3 8-2 13 5 8 4 13-6 6-8 10-1 9-5 12-9 1-13 3-6 6-11 6-8-4-13-5-9 2-12-2-2-9-5-12-8-5-9-10 3-8 2-13-5-8-3-13 7-6 9-10 0-9 4-12 9-1 13-3 5-6 10-6z" fill="url(#wax)"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+                <circle cx="50" cy="50" r="27" fill="none" stroke="rgba(30,40,25,.35)" stroke-width=".8"/>
+                <text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond, Georgia, serif" font-size="38" fill="#e9efe2" opacity=".92">T</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true"><i></i></div>
+</section>
+
+<section id="how-it-works" class="program" aria-labelledby="program-title">
+    <div class="track" id="track">
+        <div class="program-intro">
+            <p class="caps">{% translate "How does it work?" %}</p>
+            <h2 id="program-title">{% translate "From guest list to gift summary" %}</h2>
+            <svg class="ornament-svg" aria-hidden="true"><use href="#ornament"/></svg>
+        </div>
+        <article class="panel-card lead">
+            <span class="numeral" aria-hidden="true">I</span>
+            <h3>{% translate "Create account" %}</h3>
+            <p>{% translate "Create an event to organize guests and record gifts." %}</p>
+            <a class="button" href="{% url 'signup' %}">{% translate "Create account" %}</a>
+            <div class="art"><svg viewBox="0 0 240 160" aria-hidden="true"><rect x="40" y="16" width="150" height="110"/><rect x="47" y="23" width="136" height="96"/><path d="M66 58H164M66 80H164M66 102H124"/><path d="M150 150L206 94l10 10-56 56-14 4z"/><path d="M200 100l10 10"/></svg></div>
+        </article>
+        <article class="panel-card">
+            <span class="numeral" aria-hidden="true">II</span>
+            <h3>{% translate "Build your guest list" %}</h3>
+            <p>{% translate "Add families, friends or other groups, then enter the guests in each group. You can prepare the list before the event and record gifts later." %}</p>
+            <div class="art"><svg viewBox="0 0 240 160" aria-hidden="true" data-table-art></svg></div>
+        </article>
+        <article class="panel-card">
+            <span class="numeral" aria-hidden="true">III</span>
+            <h3>{% translate "Record gifts and payments" %}</h3>
+            <p>{% translate "For each gift, enter the payer, amount, currency and payment method. You can add several payments and specify which guests each payer contributed for." %}</p>
+            <div class="art"><svg viewBox="0 0 240 160" aria-hidden="true"><path d="M78 70V22H162V70"/><path d="M96 40H144M96 52H132"/><rect x="40" y="62" width="160" height="92"/><path d="M40 62L120 116L200 62"/><path d="M40 154L102 104M200 154L138 104"/><path d="M120 34c-5-6-13-2-9 5l9 8 9-8c4-7-4-11-9-5z"/></svg></div>
+        </article>
+        <article class="panel-card">
+            <span class="numeral" aria-hidden="true">IV</span>
+            <h3>{% translate "Export to Excel" %}</h3>
+            <p>{% translate "Download a guest list before the event or a gift report with payment details and statistics afterwards." %}</p>
+            <div class="art"><svg viewBox="0 0 240 160" aria-hidden="true"><path d="M120 34C94 22 58 22 34 32V146C58 136 94 136 120 148C146 136 182 136 206 146V32C182 22 146 22 120 34Z"/><path d="M120 34V148"/><path d="M50 56H104M50 74H104M50 92H96M136 56H190M136 74H190M136 92H182"/><path d="M163 108V134M153 124L163 134L173 124"/></svg></div>
+        </article>
+    </div>
+</section>
+
+<section id="demo" class="guestbook">
+    <div class="gb-grid">
+        <div class="gb-copy">
+            <p class="caps">{% translate "See an example" %}</p>
+            <h2>{% translate "See who gave what" %}</h2>
+            <ul class="features">
+                <li><button type="button" data-feature="search"><span class="k" aria-hidden="true">i</span>{% translate "Search gifts, guests or payers" %}</button></li>
+                <li><button type="button" data-feature="filter"><span class="k" aria-hidden="true">ii</span>{% translate "Filter by payment method" %}</button></li>
+                <li><button type="button" data-feature="export"><span class="k" aria-hidden="true">iii</span>{% translate "Export to Excel" %}</button></li>
+            </ul>
+        </div>
+        <div class="ledger public-preview" id="ledger" data-total-template="{{ demo_amounts.0 }}">
+            <div class="ledger-head">
+                <div><p class="caps">{% translate "Sample data" %}</p><h3>{% translate "Total received" %}</h3></div>
+                <bdi class="ledger-total" data-total>{{ demo_amounts.0 }}</bdi>
+            </div>
+            <div class="ledger-controls">
+                <label class="sr-only" for="demo-search">{% translate "Search gifts, guests or payers" %}</label>
+                <input id="demo-search" type="search" autocomplete="off" placeholder="{% translate "Search gifts, guests or payers" %}" data-demo-search>
+                <div class="ledger-chips" role="group" aria-label="{% translate "Filter by payment method" %}">
+                    <button type="button" class="chip" data-method="" aria-pressed="true">{% translate "All payment methods" %}</button>
+                    <button type="button" class="chip" data-method="card" aria-pressed="false">{% translate "Credit card" %}</button>
+                    <button type="button" class="chip" data-method="transfer" aria-pressed="false">{% translate "Bank transfer" %}</button>
+                    <button type="button" class="chip" data-method="cash" aria-pressed="false">{% translate "Cash" %}</button>
+                </div>
+            </div>
+            <table>
+                <thead><tr><th scope="col">{% translate "Payer" %}</th><th scope="col">{% translate "Amount" %}</th><th scope="col">{% translate "Payment method" %}</th></tr></thead>
+                <tbody>
+                    <tr data-row data-amount="1200" data-method="card"><td>{% translate "Emma and Oliver" %}</td><td><bdi>{{ demo_amounts.1 }}</bdi></td><td>{% translate "Credit card" %}</td></tr>
+                    <tr data-row data-amount="800" data-method="transfer"><td>{% translate "The Miller family" %}</td><td><bdi>{{ demo_amounts.2 }}</bdi></td><td>{% translate "Bank transfer" %}</td></tr>
+                    <tr data-row data-amount="500" data-method="cash"><td>{% translate "James" %}</td><td><bdi>{{ demo_amounts.3 }}</bdi></td><td>{% translate "Cash" %}</td></tr>
+                </tbody>
+            </table>
+            <div class="ledger-foot"><a class="button secondary" href="{% url 'signup' %}" data-export-demo><svg class="icon" aria-hidden="true"><use href="#download"/></svg> {% translate "Export to Excel" %}</a></div>
         </div>
     </div>
 </section>
-<section id="how-it-works" class="shell public-steps">
-    <p class="public-kicker">{% translate "How does it work?" %}</p>
-    <h2>{% translate "From guest list to gift summary" %}</h2>
-    <div class="public-cards">
-        <article><span class="public-flower" aria-hidden="true">✿</span><span class="public-step-number" aria-hidden="true">01</span><h3>{% translate "Build your guest list" %}</h3><p>{% translate "Add families, friends or other groups, then enter the guests in each group. You can prepare the list before the event and record gifts later." %}</p></article>
-        <article><span class="public-flower" aria-hidden="true">✿</span><span class="public-step-number" aria-hidden="true">02</span><h3>{% translate "Record gifts and payments" %}</h3><p>{% translate "For each gift, enter the payer, amount, currency and payment method. You can add several payments and specify which guests each payer contributed for." %}</p></article>
-        <article><span class="public-flower" aria-hidden="true">✿</span><span class="public-step-number" aria-hidden="true">03</span><h3>{% translate "Export to Excel" %}</h3><p>{% translate "Download a guest list before the event or a gift report with payment details and statistics afterwards." %}</p></article>
+
+<section id="why" class="reply">
+    <svg class="sprig a" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="sprig b" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="rsvp" id="rsvp">
+        <div class="rsvp-inner">
+            <svg class="c-mono" viewBox="0 0 100 100" aria-hidden="true"><use href="#monogram"/></svg>
+            <h2>{% translate "Start with your next event" %}</h2>
+            <svg class="ornament-svg" aria-hidden="true"><use href="#ornament"/></svg>
+            <div class="c-actions">
+                <a class="button" href="{% url 'signup' %}">{% translate "Create account" %}</a>
+                <a class="text-link" href="{% url 'login' %}">{% translate "Log in" %}</a>
+            </div>
+        </div>
     </div>
-</section>
-<section id="demo" class="shell public-demo public-grid">
-    <div>
-        <p class="public-kicker">{% translate "See an example" %}</p>
-        <h2>{% translate "See who gave what" %}</h2>
-        <ul>
-            <li>{% translate "Search gifts, guests or payers" %}</li>
-            <li>{% translate "Filter by payment method" %}</li>
-            <li>{% translate "Export to Excel" %}</li>
-        </ul>
-    </div>
-    <div class="public-preview">
-        <p class="public-kicker">{% translate "Sample data" %}</p>
-        <h3>{% translate "Total received" %} <bdi>{{ demo_amounts.0 }}</bdi></h3>
-        <table>
-            <thead><tr><th scope="col">{% translate "Payer" %}</th><th scope="col">{% translate "Amount" %}</th><th scope="col">{% translate "Payment method" %}</th></tr></thead>
-            <tbody>
-                <tr><td>{% translate "Emma and Oliver" %}</td><td><bdi>{{ demo_amounts.1 }}</bdi></td><td>{% translate "Credit card" %}</td></tr>
-                <tr><td>{% translate "The Miller family" %}</td><td><bdi>{{ demo_amounts.2 }}</bdi></td><td>{% translate "Bank transfer" %}</td></tr>
-                <tr><td>{% translate "James" %}</td><td><bdi>{{ demo_amounts.3 }}</bdi></td><td>{% translate "Cash" %}</td></tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-<section id="why" class="shell public-closing">
-    <h2>{% translate "Start with your next event" %}</h2>
-    <a class="button public-yellow" href="{% url 'signup' %}">{% translate "Create account" %}</a>
 </section>
 {% endblock %}
