@@ -21,9 +21,10 @@ from django.views.generic import TemplateView
 
 from events.views import signup
 
-from .views import about, home, profile
+from .views import about, health, home, profile
 
 urlpatterns = [
+    path('healthz/', health, name='health'),
     path('i18n/', include('django.conf.urls.i18n')),
     path('', home, name='home'),
     path('about/', about, name='about'),

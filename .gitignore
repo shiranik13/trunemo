@@ -12,3 +12,5 @@ node_modules/
 .agents/
 .codex/
 skills-lock.json
+
+!.env.example

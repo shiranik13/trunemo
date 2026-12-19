@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.http import HttpResponse
+from django.views.decorators.http import require_safe
 from django.utils.translation import get_language
 
 
@@ -25,3 +27,8 @@ def about(request):
 @login_required
 def profile(request):
     return render(request, "registration/profile.html")
+
+
+@require_safe
+def health(request):
+    return HttpResponse("ok", content_type="text/plain")

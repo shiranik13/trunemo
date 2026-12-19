@@ -1,3 +1,6 @@
-Django==5.2.19
+Django==5.2.20
 openpyxl==3.1.5
 psycopg[binary]==3.3.7
+
+argon2-cffi==25.1.0
+django-otp==1.8.1

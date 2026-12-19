@@ -4,6 +4,7 @@ services:
     runtime: python
     plan: free
     region: frankfurt
+    healthCheckPath: /healthz/
     buildCommand: pip install -r requirements-render.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate --noinput && gunicorn trunemo.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
