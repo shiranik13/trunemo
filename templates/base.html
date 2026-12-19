@@ -28,6 +28,9 @@
     <link rel="stylesheet" href="{% static 'events/invitation.css' %}?v=1">
     <script src="{% static 'events/invitation.js' %}?v=1" defer></script>
     <script src="{% static 'events/icon-picker.js' %}?v=5" defer></script>
+    <link rel="stylesheet" href="{% static 'events/polish.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'events/group-portraits.css' %}?v=1">
+    <script src="{% static 'events/accessibility.js' %}?v=1" defer></script>
     {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}workspace{% endblock %}">
@@ -66,7 +69,7 @@
             </form>
         </nav>
     </header>
-    <main id="main" class="shell">
+    <main id="main" class="shell" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
     {% include "public_footer.html" %}

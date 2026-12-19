@@ -1,5 +1,9 @@
+#
 msgid ""
-msgstr "Project-Id-Version: Trunemo\nLanguage: he\nContent-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Project-Id-Version: Trunemo\n"
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "A little about the site 🐘💜"
 msgstr "קצת על האתר 🐘💜"
@@ -16,7 +20,8 @@ msgstr "לפי כל התשלומים שנרשמו"
 msgid "Actions"
 msgstr "פעולות"
 
-msgid "Add a group such as Family or Friends, then add the guests who belong to it."
+msgid ""
+"Add a group such as Family or Friends, then add the guests who belong to it."
 msgstr "צרו קבוצה, למשל משפחה או חברים, ואז הוסיפו אליה את האורחים."
 
 msgid "Add a guest group before exporting the guest list."
@@ -58,8 +63,14 @@ msgstr "כל אמצעי התשלום"
 msgid "All rights reserved"
 msgstr "כל הזכויות שמורות"
 
-msgid "Although the idea started with one wedding, I decided to make the site useful for any kind of event. The goal is to make managing guests, groups and gifts simple, convenient and accessible for everyone."
-msgstr "למרות שהרעיון התחיל מחתונה אחת, החלטתי לא להגביל את האתר לסוג מסוים של אירוע. המטרה היא לאפשר לכל אחת ואחד לנהל מוזמנים, קבוצות ומתנות בצורה פשוטה, נוחה ונגישה."
+msgid ""
+"Although the idea started with one wedding, I decided to make the site "
+"useful for any kind of event. The goal is to make managing guests, groups "
+"and gifts simple, convenient and accessible for everyone."
+msgstr ""
+"למרות שהרעיון התחיל מחתונה אחת, החלטתי לא להגביל את האתר לסוג מסוים של "
+"אירוע. המטרה היא לאפשר לכל אחת ואחד לנהל מוזמנים, קבוצות ומתנות בצורה פשוטה,"
+" נוחה ונגישה."
 
 msgid "Amount"
 msgstr "סכום"
@@ -196,7 +207,9 @@ msgstr "נועה ואלון"
 msgid "Enter guest names and mark who contributed money."
 msgstr "הזינו את שמות האורחים וסמנו מי השתתף בתשלום."
 
-msgid "Enter the guest names. If a gift has already been received, mark who contributed."
+msgid ""
+"Enter the guest names. If a gift has already been received, mark who "
+"contributed."
 msgstr "הזינו את שמות האורחים. אם כבר התקבלה מתנה, סמנו מי השתתף בתשלום."
 
 msgid "Event actions"
@@ -295,11 +308,23 @@ msgstr "בית"
 msgid "How it works?"
 msgstr "איך זה עובד?"
 
-msgid "I hope it helps you stay organized, save time and make managing your event simpler and more pleasant."
-msgstr "אני מקווה שהוא יוכל לעזור גם לכם לעשות קצת סדר, לחסוך זמן ולהפוך את ניהול האירוע שלכם לנעים ופשוט יותר."
+msgid ""
+"I hope it helps you stay organized, save time and make managing your event "
+"simpler and more pleasant."
+msgstr ""
+"אני מקווה שהוא יוכל לעזור גם לכם לעשות קצת סדר, לחסוך זמן ולהפוך את ניהול "
+"האירוע שלכם לנעים ופשוט יותר."
 
-msgid "I study information systems at the University of Haifa and love technology, software development and learning new things. Her request gave me a chance to help a close friend, challenge myself, gain hands-on experience and grow my portfolio."
-msgstr "אני סטודנטית למערכות מידע באוניברסיטת חיפה, עם אהבה גדולה לטכנולוגיה, לפיתוח תוכנה וללמידה של דברים חדשים. ראיתי בבקשה שלה הזדמנות נהדרת לשלב בין הרצון לעזור לחברה טובה לבין הרצון שלי לאתגר את עצמי, לצבור ניסיון מעשי ולהרחיב את תיק העבודות שלי."
+msgid ""
+"I study information systems at the University of Haifa and love technology, "
+"software development and learning new things. Her request gave me a chance "
+"to help a close friend, challenge myself, gain hands-on experience and grow "
+"my portfolio."
+msgstr ""
+"אני סטודנטית למערכות מידע באוניברסיטת חיפה, עם אהבה גדולה לטכנולוגיה, לפיתוח"
+" תוכנה וללמידה של דברים חדשים. ראיתי בבקשה שלה הזדמנות נהדרת לשלב בין הרצון "
+"לעזור לחברה טובה לבין הרצון שלי לאתגר את עצמי, לצבור ניסיון מעשי ולהרחיב את "
+"תיק העבודות שלי."
 
 msgid "It all started with a close friend who was getting married."
 msgstr "הכול התחיל מחברה טובה שמתחתנת."
@@ -313,8 +338,12 @@ msgstr "דניאל"
 msgid "Keep each event’s guest list grouped in one place."
 msgstr "רכזו את רשימת האורחים של כל אירוע לפי קבוצות."
 
-msgid "Keep guests, gifts and split payments together. See what each event received and export the details to Excel."
-msgstr "נהלו אורחים, מתנות ותשלומים מפוצלים במקום אחד. בדקו כמה התקבל בכל אירוע וייצאו את הנתונים ל-Excel."
+msgid ""
+"Keep guests, gifts and split payments together. See what each event received"
+" and export the details to Excel."
+msgstr ""
+"נהלו אורחים, מתנות ותשלומים מפוצלים במקום אחד. בדקו כמה התקבל בכל אירוע "
+"וייצאו את הנתונים ל-Excel."
 
 msgid "Language"
 msgstr "שפה"
@@ -406,8 +435,12 @@ msgstr "מס׳ אנשים"
 msgid "One more entry…"
 msgstr "עוד שורה אחת…"
 
-msgid "Only enter information you are authorized to use. Keep passwords and card details out of event records."
-msgstr "הזינו רק מידע שיש לכם הרשאה להשתמש בו. הימנעו מהזנת סיסמאות ופרטי כרטיסים ברשומות האירוע."
+msgid ""
+"Only enter information you are authorized to use. Keep passwords and card "
+"details out of event records."
+msgstr ""
+"הזינו רק מידע שיש לכם הרשאה להשתמש בו. הימנעו מהזנת סיסמאות ופרטי כרטיסים "
+"ברשומות האירוע."
 
 msgid "Open event"
 msgstr "פתיחת האירוע"
@@ -466,8 +499,12 @@ msgstr "תעדו מי שילם, באיזה אמצעי וכמה."
 msgid "Related records may also be deleted. This action is permanent."
 msgstr "ייתכן שגם רשומות קשורות יימחקו. המחיקה קבועה."
 
-msgid "Review exported files before sharing them because they may contain guest names and gift amounts."
-msgstr "בדקו את קובצי הייצוא לפני שתשתפו אותם, כי הם עשויים לכלול שמות אורחים וסכומי מתנות."
+msgid ""
+"Review exported files before sharing them because they may contain guest "
+"names and gift amounts."
+msgstr ""
+"בדקו את קובצי הייצוא לפני שתשתפו אותם, כי הם עשויים לכלול שמות אורחים וסכומי"
+" מתנות."
 
 msgid "Sample data"
 msgstr "נתוני דוגמה"
@@ -550,7 +587,9 @@ msgstr "הערב נגמר."
 msgid "The project was built as a portfolio project using Python and Django."
 msgstr "האתר נבנה כפרויקט לתיק עבודות באמצעות Python ו-Django."
 
-msgid "This record contains a payer linked to another gift. Update that payment first."
+msgid ""
+"This record contains a payer linked to another gift. Update that payment "
+"first."
 msgstr "ברשומה יש משלם שמקושר למתנה אחרת. עדכנו תחילה את התשלום המקושר."
 
 msgid "This site was built with love, and it is completely free."
@@ -574,8 +613,12 @@ msgstr "סה״כ התקבל"
 msgid "Track split payments"
 msgstr "מעקב אחר תשלומים מפוצלים"
 
-msgid "Trunemo helps you organize guests, record monetary gifts and split payments, and export an event summary to Excel."
-msgstr "Trunemo עוזר לארגן אורחים, לתעד מתנות כספיות ותשלומים מפוצלים ולייצא סיכום אירוע ל-Excel."
+msgid ""
+"Trunemo helps you organize guests, record monetary gifts and split payments,"
+" and export an event summary to Excel."
+msgstr ""
+"Trunemo עוזר לארגן אורחים, לתעד מתנות כספיות ותשלומים מפוצלים ולייצא סיכום "
+"אירוע ל-Excel."
 
 msgid "Try a different name or"
 msgstr "נסו שם אחר או"
@@ -586,7 +629,8 @@ msgstr "נסו חיפוש אחר או"
 msgid "Use Add gift to record the first payment."
 msgstr "לחצו על הוספת מתנה כדי לרשום את התשלום הראשון."
 
-msgid "Use Trunemo to record gifts. Actual payments take place outside the site."
+msgid ""
+"Use Trunemo to record gifts. Actual payments take place outside the site."
 msgstr "Trunemo משמש לתיעוד מתנות. התשלומים עצמם מתבצעים מחוץ לאתר."
 
 msgid "Venue"
@@ -601,17 +645,36 @@ msgstr "רוצים לראות איך האתר נבנה? מוזמנים להצי�
 msgid "Wedding"
 msgstr "חתונה"
 
-msgid "When a good friend of mine started planning her wedding, she wanted a simple, convenient and pleasant way to manage her guest list and gifts. Instead of juggling endless Excel spreadsheets, she wanted one place to keep everything organized and easy to find."
-msgstr "כשחברה טובה שלי התחילה לתכנן את החתונה שלה, היא חיפשה דרך פשוטה, נוחה ונעימה לעין לנהל את רשימת המוזמנים והמתנות. במקום להסתבך עם טבלאות Excel אינסופיות, היא רצתה מקום אחד שבו אפשר לרכז את הכול בצורה מסודרת וידידותית."
+msgid ""
+"When a good friend of mine started planning her wedding, she wanted a "
+"simple, convenient and pleasant way to manage her guest list and gifts. "
+"Instead of juggling endless Excel spreadsheets, she wanted one place to keep"
+" everything organized and easy to find."
+msgstr ""
+"כשחברה טובה שלי התחילה לתכנן את החתונה שלה, היא חיפשה דרך פשוטה, נוחה ונעימה"
+" לעין לנהל את רשימת המוזמנים והמתנות. במקום להסתבך עם טבלאות Excel "
+"אינסופיות, היא רצתה מקום אחד שבו אפשר לרכז את הכול בצורה מסודרת וידידותית."
 
-msgid "While building the site, I tried technologies and tools I had never used before, including <strong>Django, PostgreSQL and Figma</strong>. It took independent study, trial and error, problem solving and plenty of patience. Most of all, I enjoyed turning a small idea into a real product."
-msgstr "במהלך הפיתוח התנסיתי בטכנולוגיות ובכלים שלא יצא לי לעבוד איתם קודם, ביניהם <strong>Django, PostgreSQL ו-Figma</strong>. התהליך כלל לא מעט למידה עצמאית, ניסוי וטעייה, פתרון בעיות והמון סבלנות, אבל בעיקר הרבה הנאה מהאפשרות להפוך רעיון קטן למוצר אמיתי."
+msgid ""
+"While building the site, I tried technologies and tools I had never used "
+"before, including <strong>Django, PostgreSQL and Figma</strong>. It took "
+"independent study, trial and error, problem solving and plenty of patience. "
+"Most of all, I enjoyed turning a small idea into a real product."
+msgstr ""
+"במהלך הפיתוח התנסיתי בטכנולוגיות ובכלים שלא יצא לי לעבוד איתם קודם, ביניהם "
+"<strong>Django, PostgreSQL ו-Figma</strong>. התהליך כלל לא מעט למידה עצמאית,"
+" ניסוי וטעייה, פתרון בעיות והמון סבלנות, אבל בעיקר הרבה הנאה מהאפשרות להפוך "
+"רעיון קטן למוצר אמיתי."
 
 msgid "Why Trunemo"
 msgstr "למה Trunemo"
 
-msgid "You can save the group now and record gifts and payments later using Add gift in the group menu."
-msgstr "אפשר לשמור את הקבוצה עכשיו ולהוסיף מתנות ותשלומים בהמשך דרך ״הוספת מתנה״ בתפריט הקבוצה."
+msgid ""
+"You can save the group now and record gifts and payments later using Add "
+"gift in the group menu."
+msgstr ""
+"אפשר לשמור את הקבוצה עכשיו ולהוסיף מתנות ותשלומים בהמשך דרך ״הוספת מתנה״ "
+"בתפריט הקבוצה."
 
 msgid "Your event gift ledger"
 msgstr "יומן המתנות לאירועים שלך"
@@ -634,89 +697,67 @@ msgstr "נקו את הסינון"
 msgid "to record your first gift."
 msgstr "כדי לרשום את המתנה הראשונה."
 
-
 msgid "Use at least %(min_length)d characters."
 msgstr "יש להזין לפחות %(min_length)d תווים."
 
 msgid "Use only English letters, digits, and standard keyboard symbols."
 msgstr "אפשר להשתמש רק באותיות באנגלית, בספרות ובסימני מקלדת רגילים."
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 msgid "Guests and gifts."
 msgstr "האורחים והמתנות של האירוע."
-
 
 msgid "All in one place."
 msgstr "הכול במקום אחד."
 
-
-msgid "Create your event, organize your guest list and keep track of monetary gifts. Record who gave what, view totals by currency and export your records to Excel."
-msgstr "יוצרים אירוע, מכינים רשימת אורחים ומנהלים את המתנות הכספיות שמתקבלות. אפשר לראות מי נתן וכמה, לצפות בסיכומים לפי מטבע ולהוריד את הנתונים ל-Excel."
-
+msgid ""
+"Create your event, organize your guest list and keep track of monetary "
+"gifts. Record who gave what, view totals by currency and export your records"
+" to Excel."
+msgstr ""
+"יוצרים אירוע, מכינים רשימת אורחים ומנהלים את המתנות הכספיות שמתקבלות. אפשר "
+"לראות מי נתן וכמה, לצפות בסיכומים לפי מטבע ולהוריד את הנתונים ל-Excel."
 
 msgid "From guest list to gift summary"
 msgstr "מרשימת האורחים ועד סיכום המתנות"
 
-
 msgid "Build your guest list"
 msgstr "מכינים רשימת אורחים"
 
-
-msgid "Add families, friends or other groups, then enter the guests in each group. You can prepare the list before the event and record gifts later."
-msgstr "מוסיפים קבוצות, כמו משפחות או חברים, ומזינים את שמות האורחים בכל קבוצה. אפשר להכין את הרשימה לפני האירוע ולהוסיף את המתנות בהמשך."
-
+msgid ""
+"Add families, friends or other groups, then enter the guests in each group. "
+"You can prepare the list before the event and record gifts later."
+msgstr ""
+"מוסיפים קבוצות, כמו משפחות או חברים, ומזינים את שמות האורחים בכל קבוצה. אפשר"
+" להכין את הרשימה לפני האירוע ולהוסיף את המתנות בהמשך."
 
 msgid "Record gifts and payments"
 msgstr "רושמים מתנות ותשלומים"
 
+msgid ""
+"For each gift, enter the payer, amount, currency and payment method. You can"
+" add several payments and specify which guests each payer contributed for."
+msgstr ""
+"לכל מתנה מזינים משלם, סכום, מטבע ואמצעי תשלום. אפשר להוסיף כמה תשלומים "
+"ולציין עבור אילו אורחים כל משלם נתן כסף."
 
-msgid "For each gift, enter the payer, amount, currency and payment method. You can add several payments and specify which guests each payer contributed for."
-msgstr "לכל מתנה מזינים משלם, סכום, מטבע ואמצעי תשלום. אפשר להוסיף כמה תשלומים ולציין עבור אילו אורחים כל משלם נתן כסף."
-
-
-msgid "Download a guest list before the event or a gift report with payment details and statistics afterwards."
-msgstr "לפני האירוע אפשר להוריד את רשימת האורחים. אחרי רישום המתנות אפשר להוריד גם דוח עם פרטי התשלומים וסטטיסטיקות."
-
+msgid ""
+"Download a guest list before the event or a gift report with payment details"
+" and statistics afterwards."
+msgstr ""
+"לפני האירוע אפשר להוריד את רשימת האורחים. אחרי רישום המתנות אפשר להוריד גם "
+"דוח עם פרטי התשלומים וסטטיסטיקות."
 
 msgid "See who gave what"
 msgstr "רואים מי נתן וכמה"
 
-
 msgid "Start with your next event"
 msgstr "מתחילים עם האירוע שלכם"
-
 
 msgid "How does it work?"
 msgstr "איך זה עובד?"
 
-
 msgid "Remove guest"
 msgstr "הסרת אורח"
-
 
 msgid "Add at least one guest before saving the group."
 msgstr "יש להוסיף לפחות אורח אחד לפני שמירת הקבוצה."
@@ -726,3 +767,108 @@ msgstr "ניווט באירוע"
 
 msgid "Gifts and payments"
 msgstr "מתנות ותשלומים"
+
+msgid "Username"
+msgstr "שם משתמש"
+
+msgid "Accessibility"
+msgstr "נגישות"
+
+msgid "Last updated"
+msgstr "עודכן לאחרונה"
+
+msgid "Service operator"
+msgstr "מפעילת השירות"
+
+msgid "Display preferences"
+msgstr "התאמות תצוגה"
+
+msgid "These preferences are saved in this browser."
+msgstr "ההעדפות נשמרות בדפדפן הזה."
+
+msgid "Text size"
+msgstr "גודל טקסט"
+
+msgid "Reduce motion"
+msgstr "הפחתת תנועה"
+
+msgid "Increase contrast"
+msgstr "הגברת ניגודיות"
+
+msgid "Reset display preferences"
+msgstr "איפוס התאמות התצוגה"
+
+msgid "Cool uncle"
+msgstr "דוד מגניב"
+
+msgid "Friends with pride pins"
+msgstr "חברים עם סיכות גאווה"
+
+msgid "Boy"
+msgstr "ילד"
+
+msgid "Girl"
+msgstr "ילדה"
+
+msgid "Chef"
+msgstr "שף"
+
+msgid "Musician"
+msgstr "מוזיקאי"
+
+msgid "Two moms with a child"
+msgstr "שתי אמהות עם ילד או ילדה"
+
+msgid "Two dads with a child"
+msgstr "שני אבות עם ילד או ילדה"
+
+msgid "Dad and daughter"
+msgstr "אבא ובת"
+
+msgid "Mom and son"
+msgstr "אמא ובן"
+
+msgid "Family with twins"
+msgstr "משפחה עם תאומים"
+
+msgid "Three generations"
+msgstr "שלושה דורות"
+
+msgid "Siblings"
+msgstr "אחים ואחיות"
+
+msgid "Family with three children"
+msgstr "משפחה עם שלושה ילדים"
+
+msgid "Couple"
+msgstr "זוג"
+
+msgid "Family"
+msgstr "משפחה"
+
+msgid "Friends"
+msgstr "חברים"
+
+msgid "Grandfather"
+msgstr "סבא"
+
+msgid "Grandmother"
+msgstr "סבתא"
+
+msgid "Grandparents"
+msgstr "סבא וסבתא"
+
+msgid "Gentleman"
+msgstr "גבר"
+
+msgid "Lady"
+msgstr "אישה"
+
+msgid "Best friends"
+msgstr "חברים קרובים"
+
+msgid "Two grooms"
+msgstr "שני חתנים"
+
+msgid "Two brides"
+msgstr "שתי כלות"

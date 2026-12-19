@@ -85,7 +85,7 @@ class TrunemoTests(TestCase):
         event = Event.objects.create(name="Party", event_type="Birthday", owner=owner)
         self.client.force_login(owner)
         url = reverse("group_add", args=[event.pk])
-        self.assertContains(self.client.get(url), 'avatar--best-friends')
+        self.assertContains(self.client.get(url), 'avatar--friends')
         for name, icon in [("Friends", "friends"), ("Family", ""), ("Work", "")]:
             self.client.post(url, {
                 "name": name, "icon": icon, "guests-TOTAL_FORMS": "1", "guests-INITIAL_FORMS": "0", "guests-0-name": "Ari",

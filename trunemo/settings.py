@@ -187,3 +187,7 @@ LOGGING = {
     'handlers': {'security_console': {'class': 'logging.StreamHandler', 'formatter': 'security'}},
     'loggers': {'trunemo.security': {'handlers': ['security_console'], 'level': 'INFO', 'propagate': False}},
 }
+
+# Optional operator details; leave blank until the operator supplies them.
+TRUNEMO_OPERATOR_NAME = os.environ.get('TRUNEMO_OPERATOR_NAME', '').strip()
+TRUNEMO_CONTACT_EMAIL = os.environ.get('TRUNEMO_CONTACT_EMAIL', '').strip()

@@ -3,7 +3,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("reduce-motion");
     const hasGsap = !!(window.gsap && window.ScrollTrigger);
 
     /* round-table line art */

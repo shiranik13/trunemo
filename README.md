@@ -112,11 +112,13 @@ The [live site](https://trunemo.onrender.com/) also includes a **See an example*
 
 ## 🎨 Interface and typography
 
-The interface uses an invitation-inspired ivory and sage theme, with a monogram logo, fine-line event icons, and responsive forms and tables. The homepage opens an illustrated envelope on scroll, introduces the workflow in four cards, and includes an interactive sample gift report. English, Hebrew (RTL), and Russian retain their existing translations and localized sample amounts.
+The interface uses an invitation-inspired ivory and sage theme, with a monogram logo, fine-line event icons, ten generated human group portraits, and responsive forms and tables. The homepage opens an illustrated envelope on scroll, introduces the workflow in four cards, and includes an interactive sample gift report. English, Hebrew (RTL), and Russian retain their existing translations and localized sample amounts.
 
 The original `events/static/events/style.css` remains the base stylesheet. The new theme is in `invitation.css`, with homepage layout and animation in `invitation-home.css` and `invitation-home.js`. GSAP and ScrollTrigger are hosted locally under `vendor/gsap/`, with their upstream license notices retained. The invitation and all workflow cards remain readable when JavaScript is unavailable or reduced motion is requested.
 
 The theme loads Cormorant Garamond, Pinyon Script, Jost, Bellefair, Assistant, and Marck Script from Google Fonts. Existing locally hosted Noto fonts remain available as fallbacks.
+
+Accessibility preferences and an accessibility statement are available at `/accessibility/`; updated terms are at `/terms/`. The legal text remains subject to completion of operator/contact details and professional review. See [security operations](docs/security.md) for the new admin OTP enrollment and deployment steps.
 
 ## ⚙️ Run locally
 

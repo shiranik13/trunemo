@@ -17,18 +17,19 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
-from django.views.generic import TemplateView
 
 from events.views import signup
 
 from .views import about, health, home, profile
+from .legal import document
 
 urlpatterns = [
     path('healthz/', health, name='health'),
     path('i18n/', include('django.conf.urls.i18n')),
     path('', home, name='home'),
     path('about/', about, name='about'),
-    path('terms/', TemplateView.as_view(template_name='terms.html'), name='terms'),
+    path('terms/', document, name='terms'),
+    path('accessibility/', document, {'kind': 'accessibility'}, name='accessibility'),
     path('accounts/signup/', signup, name='signup'),
     path('accounts/profile/', profile, name='profile'),
     path('accounts/login/', auth_views.LoginView.as_view(), name='login'),

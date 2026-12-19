@@ -1,0 +1,29 @@
+/* Ten generated human portraits; legacy values retain compatible artwork. */
+.group-avatar[class*="avatar--"] { background-image: url("group-portraits/family.webp"); background-size: contain; background-position: center; background-repeat: no-repeat; filter: none; }
+.group-avatar.avatar--family { background-image: url("group-portraits/family.webp"); }
+.group-avatar.avatar--two-moms { background-image: url("group-portraits/two-moms.webp"); }
+.group-avatar.avatar--two-dads { background-image: url("group-portraits/two-dads.webp"); }
+.group-avatar.avatar--dad-daughter { background-image: url("group-portraits/dad-daughter.webp"); }
+.group-avatar.avatar--mom-son { background-image: url("group-portraits/mom-son.webp"); }
+.group-avatar.avatar--twins { background-image: url("group-portraits/twins.webp"); }
+.group-avatar.avatar--generations { background-image: url("group-portraits/generations.webp"); }
+.group-avatar.avatar--friends { background-image: url("group-portraits/friends.webp"); }
+.group-avatar.avatar--lady { background-image: url("group-portraits/lady.webp"); }
+.group-avatar.avatar--tattoo { background-image: url("group-portraits/tattoo.webp"); }
+.group-avatar.avatar--couple { background-image: url("group-portraits/friends.webp"); }
+.group-avatar.avatar--siblings { background-image: url("group-portraits/friends.webp"); }
+.group-avatar.avatar--big-family { background-image: url("group-portraits/family.webp"); }
+.group-avatar.avatar--grandfather { background-image: url("group-portraits/generations.webp"); }
+.group-avatar.avatar--grandmother { background-image: url("group-portraits/generations.webp"); }
+.group-avatar.avatar--grandparents { background-image: url("group-portraits/generations.webp"); }
+.group-avatar.avatar--gentleman { background-image: url("group-portraits/tattoo.webp"); }
+.group-avatar.avatar--best-friends { background-image: url("group-portraits/friends.webp"); }
+.group-avatar.avatar--two-grooms { background-image: url("group-portraits/two-dads.webp"); }
+.group-avatar.avatar--two-brides { background-image: url("group-portraits/two-moms.webp"); }
+.group-avatar.avatar--boy { background-image: url("group-portraits/mom-son.webp"); }
+.group-avatar.avatar--girl { background-image: url("group-portraits/dad-daughter.webp"); }
+.group-avatar.avatar--young-woman { background-image: url("group-portraits/lady.webp"); }
+.group-avatar.avatar--pride { background-image: url("group-portraits/friends.webp"); }
+.group-avatar.avatar--chef { background-image: url("group-portraits/tattoo.webp"); }
+.group-avatar.avatar--musician { background-image: url("group-portraits/tattoo.webp"); }
+.group-avatar.avatar--baby { background-image: url("group-portraits/mom-son.webp"); }
