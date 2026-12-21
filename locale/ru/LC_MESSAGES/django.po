@@ -890,3 +890,21 @@ msgstr "Два жениха"
 
 msgid "Two brides"
 msgstr "Две невесты"
+
+msgid "Account details"
+msgstr "Данные аккаунта"
+
+msgid "Choose a comfortable reading size."
+msgstr "Выберите удобный размер текста."
+
+msgid "Keep transitions and animations to a minimum."
+msgstr "Меньше анимации и переходов."
+
+msgid "Make text and controls easier to distinguish."
+msgstr "Более чёткое различие текста и фона."
+
+msgid "Accessibility statement"
+msgstr "Заявление о доступности"
+
+msgid "Manage display preferences in My account"
+msgstr "Настройки отображения в моём аккаунте"

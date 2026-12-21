@@ -872,3 +872,21 @@ msgstr "שני חתנים"
 
 msgid "Two brides"
 msgstr "שתי כלות"
+
+msgid "Account details"
+msgstr "פרטי החשבון"
+
+msgid "Choose a comfortable reading size."
+msgstr "בחרו גודל שנוח לכם לקרוא."
+
+msgid "Keep transitions and animations to a minimum."
+msgstr "פחות אנימציות ומעברים בתצוגה."
+
+msgid "Make text and controls easier to distinguish."
+msgstr "הבדלה ברורה יותר בין טקסט לרקע."
+
+msgid "Accessibility statement"
+msgstr "הצהרת נגישות"
+
+msgid "Manage display preferences in My account"
+msgstr "להתאמות התצוגה בחשבון שלי"

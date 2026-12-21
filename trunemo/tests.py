@@ -15,9 +15,9 @@ class InterfaceTests(TestCase):
                 self.assertContains(terms, title)
                 self.assertNotContains(terms, "Draft terms for the Trunemo prototype")
                 accessibility = self.client.get(reverse("accessibility"))
-                self.assertContains(accessibility, label)
-                self.assertContains(accessibility, 'data-accessibility-motion')
-                self.assertContains(accessibility, 'data-accessibility-contrast')
+                self.assertContains(accessibility, reverse("profile") + "#display-preferences-title")
+                self.assertNotContains(accessibility, 'data-accessibility-motion')
+                self.assertNotContains(accessibility, 'data-accessibility-contrast')
 
     def test_picker_has_ten_portraits_and_every_asset_resolves(self):
         choices = [(key, label) for key, label in GroupForm().fields["icon"].choices if key]
@@ -33,3 +33,16 @@ class InterfaceTests(TestCase):
         response = self.client.get(reverse("profile"))
         self.assertContains(response, "שם משתמש")
         self.assertNotContains(response, ">Username<")
+
+    def test_display_preferences_are_in_the_authenticated_profile(self):
+        url = reverse("profile")
+        self.assertEqual(self.client.get(url).status_code, 302)
+        user = get_user_model().objects.create_user(username="display-preferences-test")
+        self.client.force_login(user)
+        for language, heading in (("he", "התאמות תצוגה"), ("en", "Display preferences"), ("ru", "Настройки отображения")):
+            self.client.cookies["django_language"] = language
+            response = self.client.get(url)
+            self.assertContains(response, heading)
+            self.assertContains(response, 'data-accessibility-motion', count=1)
+            self.assertContains(response, 'data-accessibility-contrast', count=1)
+            self.assertContains(response, 'data-accessibility-text', count=1)

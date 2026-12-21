@@ -33,12 +33,6 @@
 .legal-document .document-back { margin-top: 2rem; text-align: center; }
 .legal-document .document-contact { text-align: start; }
 .legal-document .document-contact a { font: inherit; letter-spacing: 0; text-transform: none; }
-.accessibility-preferences { display: grid; gap: 1rem; border: 1px solid var(--hair); padding: clamp(1.1rem, 3vw, 2rem); margin-block: 2rem; background: var(--sage-soft); }
-.accessibility-preferences h2, .accessibility-preferences p { margin: 0; text-align: start; }
-.accessibility-preferences select { width: min(100%, 12rem); }
-.accessibility-option { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; }
-.accessibility-option input { width: 1.25rem; height: 1.25rem; }
-.accessibility-preferences button { justify-self: start; }
 :root[data-text-size="112"] { font-size: 112%; }
 :root[data-text-size="125"] { font-size: 125%; }
 :root.high-contrast {
@@ -59,3 +53,36 @@
 .guest-panel { row-gap: .75rem; }
 .guest-panel > .section-heading { margin-block-end: 0; align-items: center; }
 .guest-panel > .group-empty { margin: 0; line-height: 1.7; }
+
+/* Account details and display preferences use compact, aligned settings rows. */
+.profile-panel { width: min(100%, 48rem); margin-inline: auto; gap: 0; }
+.profile-panel > h1 { text-align: center; margin-block-end: 2.2rem; }
+.profile-section h2 { font: 400 1.7rem/1.3 var(--serif); margin: 0 0 1rem; }
+.profile-details { margin: 0; }
+.profile-details > div { padding-block: .8rem; }
+.profile-preferences { margin-block-start: 2rem; padding-block-start: 1.7rem; border-top: 1px solid var(--hair); }
+.preferences-heading { margin-block-end: .8rem; }
+.preferences-heading h2 { margin-block-end: .45rem; }
+.preferences-heading p { margin: 0; color: var(--muted); font: 400 .9rem/1.6 var(--sans); }
+.preference-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.15rem; border-bottom: 1px solid var(--hair-soft); }
+.preference-copy { min-width: 0; }
+.preference-title { display: block; margin: 0; color: var(--ink); font: 500 1rem/1.5 var(--sans); }
+.preference-copy p { margin: .25rem 0 0; color: var(--muted); font: 400 .9rem/1.6 var(--sans); }
+.preference-row select { width: 6.5rem; min-height: 2.75rem; flex: none; margin: 0; padding-inline: .65rem 1.8rem; font: 500 1rem/1.4 var(--sans); }
+.preference-switch { position: relative; display: inline-flex; flex: none; align-items: center; width: 2.9rem; min-height: 2.75rem; }
+.preference-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.switch-track { position: relative; display: block; width: 2.9rem; height: 1.65rem; border: 1px solid var(--hair); border-radius: 2rem; background: var(--sage-soft); transition: background .2s; pointer-events: none; }
+.switch-track::after { content: ""; position: absolute; inset-block-start: .2rem; inset-inline-start: .2rem; width: 1.12rem; height: 1.12rem; border-radius: 50%; background: var(--olive); transition: transform .2s; }
+.preference-switch input:checked + .switch-track { background: var(--olive); border-color: var(--olive); }
+.preference-switch input:checked + .switch-track::after { background: var(--paper); transform: translateX(1.2rem); }
+[dir="rtl"] .preference-switch input:checked + .switch-track::after { transform: translateX(-1.2rem); }
+.preference-switch input:focus-visible + .switch-track { outline: 2px solid var(--olive); outline-offset: 4px; }
+.preferences-footer { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block-start: 1rem; }
+.profile-preferences .preference-reset { min-height: 2.75rem; padding: .35rem 0; border: 0; background: none; color: var(--olive); font: 400 .9rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
+.profile-preferences .preference-reset::before, .profile-preferences .preference-reset::after { display: none; }
+.preferences-footer a { font: 400 .9rem/1.5 var(--sans); }
+@media (max-width: 560px) {
+    .preference-row { gap: 1rem; }
+    .preference-copy p { max-width: 28ch; }
+    .profile-preferences { margin-block-start: 1.5rem; }
+}

@@ -8,17 +8,7 @@
     <p class="document-intro">{{ document.intro }}</p>
     {% if operator_name %}<p>{% translate "Service operator" %}: {{ operator_name }}</p>{% endif %}
     {% if is_accessibility %}
-    <section class="accessibility-preferences" aria-labelledby="display-preferences-title">
-        <h2 id="display-preferences-title">{% translate "Display preferences" %}</h2>
-        <p>{% translate "These preferences are saved in this browser." %}</p>
-        <label for="accessible-text-size">{% translate "Text size" %}</label>
-        <select id="accessible-text-size" data-accessibility-text>
-            <option value="100">100%</option><option value="112">112%</option><option value="125">125%</option>
-        </select>
-        <label class="accessibility-option"><input type="checkbox" data-accessibility-motion> {% translate "Reduce motion" %}</label>
-        <label class="accessibility-option"><input type="checkbox" data-accessibility-contrast> {% translate "Increase contrast" %}</label>
-        <button type="button" class="secondary" data-accessibility-reset>{% translate "Reset display preferences" %}</button>
-    </section>
+    <p class="accessibility-account-link"><a href="{% url 'profile' %}#display-preferences-title">{% translate "Manage display preferences in My account" %}</a></p>
     {% endif %}
     {% for heading, paragraph in document.sections %}
     <section class="document-section" aria-labelledby="document-section-{{ forloop.counter }}">

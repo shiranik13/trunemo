@@ -118,7 +118,7 @@ The original `events/static/events/style.css` remains the base stylesheet. The n
 
 The theme loads Cormorant Garamond, Pinyon Script, Jost, Bellefair, Assistant, and Marck Script from Google Fonts. Existing locally hosted Noto fonts remain available as fallbacks.
 
-Accessibility preferences and an accessibility statement are available at `/accessibility/`; updated terms are at `/terms/`. The legal text remains subject to completion of operator/contact details and professional review. See [security operations](docs/security.md) for the new admin OTP enrollment and deployment steps.
+Display preferences are available in My account at `/accounts/profile/`; the public accessibility statement is at `/accessibility/`; updated terms are at `/terms/`. The legal text remains subject to completion of operator/contact details and professional review. See [security operations](docs/security.md) for the new admin OTP enrollment and deployment steps.
 
 ## ⚙️ Run locally
 

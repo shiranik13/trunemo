@@ -2,11 +2,53 @@
 {% load i18n %}
 {% block title %}{% translate "My account" %} | Trunemo{% endblock %}
 {% block content %}
-<section class="panel form-panel">
+<section class="panel profile-panel">
     <h1>{% translate "My account" %}</h1>
-    <dl class="breakdown">
-        <div><dt>{% translate "Username" %}</dt><dd><bdi>{{ user.get_username }}</bdi></dd></div>
-        <div><dt>{% translate "Email address" %}</dt><dd>{% if user.email %}<bdi>{{ user.email }}</bdi>{% else %}{% translate "No email address saved" %}{% endif %}</dd></div>
-    </dl>
+    <section class="profile-section" aria-labelledby="account-details-title">
+        <h2 id="account-details-title">{% translate "Account details" %}</h2>
+        <dl class="breakdown profile-details">
+            <div><dt>{% translate "Username" %}</dt><dd><bdi>{{ user.get_username }}</bdi></dd></div>
+            <div><dt>{% translate "Email address" %}</dt><dd>{% if user.email %}<bdi>{{ user.email }}</bdi>{% else %}{% translate "No email address saved" %}{% endif %}</dd></div>
+        </dl>
+    </section>
+    <section class="profile-section profile-preferences" aria-labelledby="display-preferences-title">
+        <div class="preferences-heading">
+            <h2 id="display-preferences-title">{% translate "Display preferences" %}</h2>
+            <p>{% translate "These preferences are saved in this browser." %}</p>
+        </div>
+        <div class="preference-row">
+            <div class="preference-copy">
+                <label class="preference-title" for="accessible-text-size">{% translate "Text size" %}</label>
+                <p id="text-size-description">{% translate "Choose a comfortable reading size." %}</p>
+            </div>
+            <select id="accessible-text-size" data-accessibility-text aria-describedby="text-size-description">
+                <option value="100">100%</option><option value="112">112%</option><option value="125">125%</option>
+            </select>
+        </div>
+        <div class="preference-row">
+            <div class="preference-copy">
+                <label class="preference-title" for="profile-reduce-motion">{% translate "Reduce motion" %}</label>
+                <p id="motion-description">{% translate "Keep transitions and animations to a minimum." %}</p>
+            </div>
+            <span class="preference-switch">
+                <input id="profile-reduce-motion" type="checkbox" role="switch" data-accessibility-motion aria-describedby="motion-description">
+                <span class="switch-track" aria-hidden="true"></span>
+            </span>
+        </div>
+        <div class="preference-row">
+            <div class="preference-copy">
+                <label class="preference-title" for="profile-increase-contrast">{% translate "Increase contrast" %}</label>
+                <p id="contrast-description">{% translate "Make text and controls easier to distinguish." %}</p>
+            </div>
+            <span class="preference-switch">
+                <input id="profile-increase-contrast" type="checkbox" role="switch" data-accessibility-contrast aria-describedby="contrast-description">
+                <span class="switch-track" aria-hidden="true"></span>
+            </span>
+        </div>
+        <div class="preferences-footer">
+            <button type="button" class="quiet preference-reset" data-accessibility-reset>{% translate "Reset display preferences" %}</button>
+            <a href="{% url 'accessibility' %}">{% translate "Accessibility statement" %}</a>
+        </div>
+    </section>
 </section>
 {% endblock %}
