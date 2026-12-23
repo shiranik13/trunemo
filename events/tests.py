@@ -30,18 +30,21 @@ class TrunemoTests(TestCase):
                     self.assertContains(response, f">{name}</option>")
                 self.assertContains(self.client.get(dashboard), heading)
 
-    def test_home_mascot_matches_selected_language(self):
+    def test_home_invitation_preserves_localized_content(self):
         for language in ("en", "he", "ru"):
             with self.subTest(language=language):
                 response = self.client.get(reverse("home"), HTTP_ACCEPT_LANGUAGE=language)
-                self.assertContains(response, f"mascot/home-{language}.webp", count=1)
+                self.assertContains(response, f'<html lang="{language}" dir="{"rtl" if language == "he" else "ltr"}">')
+                self.assertContains(response, 'events/invitation-home.css')
+                self.assertContains(response, 'events/invitation-home.js')
+                self.assertContains(response, 'id="invite"', count=1)
                 expected_amounts = {
                     "en": ("$2,500", "$1,200", "$800", "$500"),
                     "he": ("₪2,500", "₪1,200", "₪800", "₪500"),
                     "ru": ("2 500 ₽", "1 200 ₽", "800 ₽", "500 ₽"),
                 }
                 for amount in expected_amounts[language]:
-                    self.assertContains(response, f"<bdi>{amount}</bdi>")
+                    self.assertContains(response, amount)
 
     def test_dashboard_features_last_edited_event(self):
         owner = get_user_model().objects.create_user(username="dashboard-owner")

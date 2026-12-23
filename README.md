@@ -112,11 +112,11 @@ The [live site](https://trunemo.onrender.com/) also includes a **See an example*
 
 ## 🎨 Interface and typography
 
-The public homepage uses Trunemo’s purple, lavender, cream, and yellow palette, with a responsive two-column introduction, a three-step feature section, and a sample gift report. The copy is available in English, Hebrew, and Russian. Sample amounts use dollars in English, shekels in Hebrew, and rubles in Russian. Event and group icon pickers show a full row of suggestions, with more choices available on expansion.
+The interface uses an invitation-inspired ivory and sage theme, with a monogram logo, fine-line event icons, and responsive forms and tables. The homepage opens an illustrated envelope on scroll, introduces the workflow in four cards, and includes an interactive sample gift report. English, Hebrew (RTL), and Russian retain their existing translations and localized sample amounts.
 
-Shared colors, spacing, corner radii, and font settings are defined in `events/static/events/style.css`. Homepage layout and responsive rules are grouped in `events/static/events/landing.css`.
+The original `events/static/events/style.css` remains the base stylesheet. The new theme is in `invitation.css`, with homepage layout and animation in `invitation-home.css` and `invitation-home.js`. GSAP and ScrollTrigger are hosted locally under `vendor/gsap/`, with their upstream license notices retained. The invitation and all workflow cards remain readable when JavaScript is unavailable or reduced motion is requested.
 
-The interface uses locally hosted **Noto Sans**, with **Noto Sans Hebrew** for Hebrew. Font licenses are included alongside the files in `events/static/events/fonts/`.
+The theme loads Cormorant Garamond, Pinyon Script, Jost, Bellefair, Assistant, and Marck Script from Google Fonts. Existing locally hosted Noto fonts remain available as fallbacks.
 
 ## ⚙️ Run locally
 

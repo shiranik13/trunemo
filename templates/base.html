@@ -22,6 +22,11 @@
         <link rel="preload" as="font" type="font/ttf" href="{% static 'events/fonts/noto-sans.ttf' %}" crossorigin>
     {% endif %}
     <link rel="stylesheet" href="{% static 'events/style.css' %}?v=35">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Pinyon+Script&family=Jost:wght@300..600&family=Bellefair&family=Assistant:wght@300..700&family=Marck+Script&display=swap">
+    <link rel="stylesheet" href="{% static 'events/invitation.css' %}?v=1">
+    <script src="{% static 'events/invitation.js' %}?v=1" defer></script>
     <script src="{% static 'events/icon-picker.js' %}?v=5" defer></script>
     {% block extra_head %}{% endblock %}
 </head>
@@ -31,8 +36,8 @@
     <header class="site-header">
         <nav aria-label="{% translate "Main navigation" %}" class="shell">
             <a class="brand" href="{% url 'home' %}">
-                <img class="brand-mark" src="{% static 'events/app-icon.png' %}?v=2" alt="" width="48" height="48" fetchpriority="high">
-                Trunemo
+                <svg class="monogram" viewBox="0 0 100 100" aria-hidden="true"><use href="#monogram"/></svg>
+                <span class="wordmark">Trunemo</span>
             </a>
             {% if user.is_authenticated %}
                 <a class="nav-link" href="{% url 'dashboard' %}">{% translate "Your events" %}</a>
@@ -41,8 +46,10 @@
                     {% csrf_token %}
                     <button class="quiet" type="submit">{% translate "Log out" %}</button>
                 </form>
-            {% elif not signup_form %}
-                {% block guest_navigation %}<a class="nav-link" href="{% url 'login' %}">{% translate "Log in" %}</a>{% endblock %}
+            {% else %}
+                {% block guest_navigation %}{% endblock %}
+                <a class="nav-link nav-login" href="{% url 'login' %}">{% translate "Log in" %}</a>
+                {% if not signup_form %}<a class="button nav-cta" href="{% url 'signup' %}">{% translate "Create account" %}</a>{% endif %}
             {% endif %}
             <form class="language-picker" method="post" action="{% url 'set_language' %}">
                 {% csrf_token %}
