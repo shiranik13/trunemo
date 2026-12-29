@@ -15,7 +15,6 @@
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'events/trunemo-mark.png' %}">
     <meta property="og:image:alt" content="Trunemo">
     <link rel="icon" type="image/svg+xml" href="{% static 'events/trunemo-logo.svg' %}?v=1">
-    <link rel="preload" as="image" href="{% static 'events/app-icon.png' %}?v=2">
     {% if current_language == "he" %}
         <link rel="preload" as="font" type="font/ttf" href="{% static 'events/fonts/noto-sans-hebrew.ttf' %}" crossorigin>
     {% else %}
