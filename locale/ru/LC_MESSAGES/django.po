@@ -975,3 +975,21 @@ msgstr "Немного о сайте 🤍"
 
 msgid "Thank you for using it! 🤍"
 msgstr "Спасибо, что пользуетесь сайтом! 🤍"
+
+msgid "I built Trunemo while studying information systems. I wanted to try what I was learning on something useful, and a close friend's wedding gave me an idea."
+msgstr "Я изучаю информационные системы и хотела попробовать сделать что-то полезное с тем, чему учусь. Идея сайта появилась, когда близкая подруга собиралась замуж."
+
+msgid "I asked people who had recently gotten married how they kept track of their guests and gifts. Most were using Excel, so I decided to try building a simpler way to keep it all together."
+msgstr "Я спросила у тех, кто недавно поженился, как они вели учёт гостей и подарков. Большинство пользовались Excel, и я решила попробовать собрать всё в одном удобном месте."
+
+msgid "That's how Trunemo started. You can organize your guests into groups, record gifts and see who gave how much. It works for weddings and other events too."
+msgstr "Так появился Trunemo. Здесь можно распределить гостей по группам, записать подарки и посмотреть, кто сколько подарил. Всё началось со свадьбы, но сайт подходит и для других событий."
+
+msgid "I learned a lot while building it, from working with databases to hosting a site online. I also spent time on information security, because guest lists and gift details are personal."
+msgstr "Пока делала сайт, я многому научилась: от работы с базой данных до размещения сайта в интернете. Отдельное внимание уделила безопасности, ведь списки гостей и сведения о подарках - личная информация."
+
+msgid "The site is free to use. I hope it makes keeping track of your event a little easier. Thank you for trying something I built 🤍"
+msgstr "Сайт бесплатный. Надеюсь, с ним вам будет немного проще всё организовать. Спасибо, что пользуетесь тем, что я создала 🤍"
+
+msgid "Curious about the code? You can find it on GitHub."
+msgstr "Если интересно посмотреть код, он есть на GitHub."

@@ -955,3 +955,21 @@ msgstr "קצת על האתר 🤍"
 
 msgid "Thank you for using it! 🤍"
 msgstr "תודה שבחרתם להשתמש בו! 🤍"
+
+msgid "I built Trunemo while studying information systems. I wanted to try what I was learning on something useful, and a close friend's wedding gave me an idea."
+msgstr "אני לומדת מערכות מידע, ורציתי לקחת את מה שאני לומדת ולעשות איתו משהו שימושי. כשחברה קרובה עמדה להתחתן, הגיע גם הרעיון לאתר."
+
+msgid "I asked people who had recently gotten married how they kept track of their guests and gifts. Most were using Excel, so I decided to try building a simpler way to keep it all together."
+msgstr "שאלתי אנשים שהתחתנו לאחרונה איך הם עקבו אחרי האורחים והמתנות. רובם השתמשו באקסל, אז החלטתי לנסות לבנות מקום שיהיה נוח לרכז בו את הכול."
+
+msgid "That's how Trunemo started. You can organize your guests into groups, record gifts and see who gave how much. It works for weddings and other events too."
+msgstr "ככה נולד Trunemo. אפשר לסדר את האורחים בקבוצות, לרשום מתנות ולראות מי נתן וכמה. זה התחיל מחתונה, אבל מתאים גם לאירועים אחרים."
+
+msgid "I learned a lot while building it, from working with databases to hosting a site online. I also spent time on information security, because guest lists and gift details are personal."
+msgstr "למדתי המון תוך כדי הבנייה, מעבודה עם מסד נתונים ועד העלאת אתר לאינטרנט. השקעתי גם באבטחת מידע, כי רשימות אורחים ופרטי מתנות הם מידע אישי."
+
+msgid "The site is free to use. I hope it makes keeping track of your event a little easier. Thank you for trying something I built 🤍"
+msgstr "השימוש באתר חינמי. אני מקווה שהוא יעשה לכם קצת סדר ויחסוך לכם התעסקות. תודה שאתם משתמשים במשהו שבניתי 🤍"
+
+msgid "Curious about the code? You can find it on GitHub."
+msgstr "אם מעניין אתכם להציץ בקוד, הוא נמצא ב-GitHub."

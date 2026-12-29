@@ -1,139 +1,115 @@
 <div align="center">
 
-# 🐘 Trunemo
+<img src="events/static/events/trunemo-mark.png" alt="Trunemo monogram" width="100">
 
-### Every event, thoughtfully organized.
+# Trunemo
 
-**A multilingual web app for managing events, guest groups, gifts, and split payments, without juggling spreadsheets.**
+**Keep event guests, gifts and split payments in one place.**
 
-[**🌐 Live demo**](https://trunemo.onrender.com/) · [**💻 Source code**](https://github.com/shiranik13/trunemo) · [**🐞 Report an issue**](https://github.com/shiranik13/trunemo/issues)
+A Django web application with a relational data model, owner-scoped access, multilingual pages and Excel reporting.
+
+[Live application](https://trunemo.onrender.com/) · [Report an issue](https://github.com/shiranik13/trunemo/issues) · [Security operations](docs/security.md)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-supported-4169E1?logo=postgresql&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Public%20Beta-7B3FA0)
-
-<br>
-
-<img src="docs/screenshots/homepage.jpg" alt="Trunemo landing page, featuring the purple elephant mascot" width="850">
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
 </div>
 
-## 📖 About
+## Why I built it
 
-Trunemo started with a real request: a close friend preparing for her wedding wanted an easier, more welcoming way to keep track of guests and gifts than a collection of Excel sheets.
+I started Trunemo while studying Information Systems and looking for a practical way to apply what I was learning. A close friend's upcoming wedding gave me a starting point. After asking recently married people how they tracked guests and gifts, I found that many were still relying on Excel.
 
-That idea grew into a **flexible event-management platform**. Users can create their own events, organize guests into groups, record gifts and individual payments, view totals, and export the information to Excel. There is no need to choose from a predefined list of event categories.
+The interesting part was the data: a family can attend as one group, give several gifts and split a gift across multiple payers. A payment can also cover more than one guest. Trunemo models these relationships explicitly so the guest list, payment records and reports stay connected.
 
-The project was built as a personal learning and portfolio project by **Shiran Kidron**, a B.Sc. Information Systems student.
+## What you can do
 
-## ✨ Features
+- Create multiple events with dates, venues and notes.
+- Organize guests into named groups, with individual guest records.
+- Record gifts with multiple payments, payers and covered guests.
+- Search by guest or payer and filter by group, currency or payment method.
+- Review totals by currency and breakdowns by payment method.
+- Export guest lists, payment details and statistics to Excel.
+- Use the interface in English, Hebrew with right-to-left layout, or Russian.
 
-| Area | What Trunemo offers |
+**Trunemo records payments entered by users. It does not process payments or convert currencies.** Amounts in different currencies are reported separately.
+
+## Engineering decisions
+
+| Decision | Implementation and reason |
 | --- | --- |
-| **Accounts** | User registration, login, and event ownership |
-| **Event management** | Create, edit, and organize multiple events, with names, dates, venues, notes, and optional icons |
-| **Guest groups** | Group guests by family, friends, or any custom label; choose illustrated avatars and add or remove guests, starting with one |
-| **Guest records** | Add and manage individual guests within groups |
-| **Gift tracking** | Record monetary gifts and specify which guests each payer contributed for |
-| **Split payments** | Track multiple payments per gift, including payer, covered guests, amount, currency, and payment method |
-| **Search & filters** | Find gifts, guests, and payers; filter gift records by group, payment method, and currency |
-| **Statistics** | View received amounts and payment-method breakdowns |
-| **Excel export** | Export guest lists and event summaries, or payments and gift statistics, as `.xlsx` files |
-| **Localization** | English, Hebrew (RTL), and Russian |
+| Model gifts separately from payments | One gift can have several payments. Each payment records its payer, currency, method and the guests it covers. |
+| Keep monetary values precise | Payment amounts use `DecimalField`; a database check constraint rejects non-positive amounts. |
+| Derive totals from payment records | ORM aggregations calculate totals per currency rather than maintaining another editable total that could drift out of sync. |
+| Keep search joins from inflating totals | Gift search resolves matching IDs before annotating totals, so matches across related records do not multiply payment sums. |
+| Scope records to their owner | Event lookups include the signed-in user. Related records are validated against the event or group being edited. |
+| Save related changes together | Multi-record editing workflows use database transactions to avoid partially saved groups, gifts or payments. |
+| Load related data deliberately | Query helpers use `select_related`, `prefetch_related` and filtered aggregations for list and reporting views. |
+| Use a server-rendered application | Django handles forms, validation, sessions and templates in one codebase. JavaScript adds interface behavior and homepage animation. |
 
-> **Currency handling:** Trunemo supports multiple currencies and reports totals **separately by currency**. It does **not** perform exchange-rate conversion.
+The invitation-inspired interface uses an ivory and sage palette and a T monogram. The homepage includes an interactive example with sample data. Display preferences support larger text, reduced motion and increased contrast.
 
-## 📸 Screenshots
+## Architecture
 
-### 1. Event dashboard
-
-A quick overview of events, guest counts, gifts, the most recently edited event, and recent gifts.
-
-<img src="docs/screenshots/dashboard.jpg" alt="Event dashboard with overview cards and recent gifts" width="850">
-
-### 2. Guest groups
-
-Organize invitees into custom groups and manage the guests within each one. The **Guest groups** and **Gifts and payments** tabs stay in the same place on both event screens, with the current section highlighted. Guest-list export is available above the tabs.
-
-<img src="docs/screenshots/guest-groups.jpg" alt="Event detail page showing guest groups" width="850">
-
-### 3. Gifts and split payments
-
-Keep gift records, payers, payment methods, and amounts together.
-
-<img src="docs/screenshots/gift-tracking.jpg" alt="Gift list showing multiple payers, payment methods and currencies" width="850">
-
-### 4. Statistics
-
-See per-currency totals and a breakdown by payment method. Amounts in different currencies remain separate.
-
-<img src="docs/screenshots/statistics.jpg" alt="Event statistics dashboard" width="850">
-
-### 5. Excel reports
-
-Export readable spreadsheets with payment details and summary statistics.
-
-<table>
-  <tr>
-    <td width="50%"><strong>Statistics worksheet</strong></td>
-    <td width="80%"><strong>Payments worksheet</strong></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/excel-statistics.png" alt="Excel statistics worksheet"></td>
-    <td><img src="docs/screenshots/excel-payments.png" alt="Excel payments worksheet"></td>
-  </tr>
-</table>
-
-*Application screenshots show the current interface with fictional event and guest data from an isolated local preview database. The Excel screenshots illustrate the exported workbook layout.*
-
-## 🧰 Tech stack
+```mermaid
+flowchart LR
+    Browser["Browser: HTML, CSS, JavaScript"] --> Django["Django views, forms and templates"]
+    Django --> Queries["ORM queries and aggregations"]
+    Queries --> Database[("PostgreSQL")]
+    Django --> Exports["Excel workbooks via openpyxl"]
+```
 
 | Layer | Technology |
 | --- | --- |
-| **Backend** | Python 3.12, Django 5.2 |
-| **Database** | PostgreSQL; SQLite fallback for local development |
-| **Frontend** | Django templates, HTML, CSS |
-| **Excel reporting** | `openpyxl` |
-| **Production** | Render, Gunicorn, WhiteNoise |
-| **Localization** | Django internationalization, English / Hebrew / Russian |
-| **Design & prototyping** | Figma and custom elephant-themed illustrations |
+| Application | Python 3.12, Django 5.2 |
+| Database | PostgreSQL in production; SQLite by default locally |
+| Interface | Django templates, CSS, JavaScript, GSAP / ScrollTrigger |
+| Reports | openpyxl |
+| Authentication | Django sessions, Argon2 password hashing, django-otp for admin |
+| Localization | Django gettext catalogs for English, Hebrew and Russian |
+| Hosting | Render for the application, Neon for PostgreSQL |
+| Production server | Gunicorn and WhiteNoise |
 
-## 🧩 How it works
+### Data model
 
-1. **Create an account** and sign in.
-2. **Create an event** with its own name and details.
-3. **Add guest groups** and the individual guests belonging to each group.
-4. **Open Gifts and payments** to review gifts, or add a gift from its guest group. You can prepare groups before the event and record payments later.
-5. **Track payments** individually, including who paid, for whom, how much, how, and in which currency.
-6. **Review statistics** and **download Excel reports** when needed.
+```mermaid
+erDiagram
+    User ||--o{ Event : owns
+    Event ||--o{ GuestGroup : contains
+    GuestGroup ||--o{ Guest : contains
+    GuestGroup ||--o{ Gift : receives
+    Gift ||--o{ GiftRecipient : links
+    Guest ||--o{ GiftRecipient : participates
+    Gift ||--o{ Payment : records
+    Guest ||--o{ Payment : pays
+    Payment }o--o{ Guest : covers
+```
 
-The [live site](https://trunemo.onrender.com/) also includes a **See an example** section with illustrative sample data.
+A gift links to guests through `GiftRecipient`, with a uniqueness constraint on each gift/guest pair. Payments reference a payer and can cover multiple guests. The `RESTRICT` rule on the payer relationship prevents deleting a guest while their payment records still refer to them.
 
-## 🎨 Interface and typography
+## Security
 
-The interface uses an invitation-inspired ivory and sage theme, with a monogram logo, fine-line event icons, ten generated human group portraits, and responsive forms and tables. The homepage opens an illustrated envelope on scroll, introduces the workflow in four cards, and includes an interactive sample gift report. English, Hebrew (RTL), and Russian retain their existing translations and localized sample amounts.
+The codebase includes:
 
-The original `events/static/events/style.css` remains the base stylesheet. The new theme is in `invitation.css`, with homepage layout and animation in `invitation-home.css` and `invitation-home.js`. GSAP and ScrollTrigger are hosted locally under `vendor/gsap/`, with their upstream license notices retained. The invitation and all workflow cards remain readable when JavaScript is unavailable or reduced motion is requested.
+- Owner-scoped event access and validation of related records.
+- CSRF protection, template escaping and session cookie controls.
+- Argon2 password hashing, with legacy hashes upgraded during login.
+- OTP-protected admin access using django-otp.
+- Database-backed rate limits shared across application workers.
+- Security event logging and defensive handling of spreadsheet formula input.
+- Production settings for HTTPS, secure cookies, trusted hosts and static assets.
 
-The theme loads Cormorant Garamond, Pinyon Script, Jost, Bellefair, Assistant, and Marck Script from Google Fonts. Existing locally hosted Noto fonts remain available as fallbacks.
+Implementation details and operator tasks are documented in [docs/security.md](docs/security.md). These are implemented controls, not a claim of an independent security audit.
 
-Display preferences are available in My account at `/accounts/profile/`; the public accessibility statement is at `/accessibility/`; updated terms are at `/terms/`. The legal text remains subject to completion of operator/contact details and professional review. See [security operations](docs/security.md) for the new admin OTP enrollment and deployment steps.
+## Run locally
 
-## ⚙️ Run locally
+Requires **Python 3.12** and **Git**. PostgreSQL is optional for local development.
 
-### Prerequisites
-
-- **Python 3.12** (the version specified in `.python-version`)
-- **Git**
-- Optional: **PostgreSQL** if you do not want to use the default local SQLite database
-
-### Windows (PowerShell)
+### Windows / PowerShell
 
 ```powershell
 git clone https://github.com/shiranik13/trunemo.git
 cd trunemo
-
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
@@ -145,7 +121,6 @@ py -3.12 -m venv .venv
 ```bash
 git clone https://github.com/shiranik13/trunemo.git
 cd trunemo
-
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -153,137 +128,93 @@ python manage.py migrate
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Open **http://127.0.0.1:8000/**, create an account, and start with an event.
+Open [localhost:8000](http://127.0.0.1:8000/), register an account and create an event.
 
-**Database default:** If `POSTGRES_DB` is not set, the standard development settings use a local SQLite database (`db.sqlite3`).
+Development settings use a local `db.sqlite3` file when `POSTGRES_DB` is absent. No production credentials are needed.
 
-### Optional: PostgreSQL for local development
+### Use PostgreSQL locally
 
-Create an empty PostgreSQL database and configure these environment variables **before** running migrations:
+Create an empty database, then set these process environment variables before running `migrate`:
 
-| Variable | Example |
+| Variable | Purpose |
 | --- | --- |
-| `POSTGRES_DB` | `giftmanager` |
-| `POSTGRES_USER` | `your_postgres_user` |
-| `POSTGRES_PASSWORD` | *(your local database password)* |
-| `POSTGRES_HOST` | `127.0.0.1` |
-| `POSTGRES_PORT` | `5432` |
+| `POSTGRES_DB` | Database name; setting this enables the PostgreSQL configuration |
+| `POSTGRES_USER` | Database user |
+| `POSTGRES_PASSWORD` | Database password |
+| `POSTGRES_HOST` | Host, usually `127.0.0.1` locally |
+| `POSTGRES_PORT` | Port, default `5432` |
 
-PowerShell example:
+The application does **not** automatically load `.env` files. See [.env.example](.env.example) for the production variable template. Development settings read the `POSTGRES_*` variables; production settings read `DATABASE_URL`.
 
-```powershell
-$env:POSTGRES_DB = "giftmanager"
-$env:POSTGRES_USER = "your_postgres_user"
-$env:POSTGRES_HOST = "127.0.0.1"
-$env:POSTGRES_PORT = "5432"
+## Validation
 
-# Prompt for the password instead of typing it into your terminal history
-$credential = Get-Credential -UserName $env:POSTGRES_USER
-$env:POSTGRES_PASSWORD = $credential.GetNetworkCredential().Password
-
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
-```
-
-You can inspect the database using a tool such as **DBeaver**. The project uses Django's ORM for model-based data access.
-
-## 🧪 Checks and tests
-
-On Windows:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py test
-```
-
-On macOS / Linux (with the virtual environment active):
+With the virtual environment active:
 
 ```bash
 python manage.py check
 python manage.py test
 ```
 
-The repository includes Django tests in `events/tests.py`. If testing against PostgreSQL, the database user must have sufficient privileges to create a separate test database.
+On Windows, use `.\.venv\Scripts\python.exe` in place of `python`.
 
-## 🗂️ Project structure
+| Suite | Existing coverage |
+| --- | --- |
+| [events/tests.py](events/tests.py) | Event workflows, split payments, filtered exports, ownership boundaries, related-record validation and localization |
+| [security/tests.py](security/tests.py) | Passwords, sessions, CSRF, admin OTP, rate limits, escaping, spreadsheet formulas and security logging |
+| [trunemo/tests.py](trunemo/tests.py) | Localized public pages, display preferences and interface assets |
+
+Tests use Django's test database. When testing with PostgreSQL, the database user needs permission to create the separate test database.
+
+## Project layout
 
 ```text
+events/
+  models.py          Events, guest groups, guests, gifts and payments
+  forms.py           Form validation and related-record selection
+  views.py           Account and event workflows
+  queries.py         Search, filtering and monetary aggregations
+  exports.py         Excel workbook generation
+  tests.py           Workflow and data integrity tests
+  static/events/     Styles, scripts, fonts and illustrations
+security/
+  middleware.py      Rate limits and response headers
+  management/        Admin OTP setup and counter cleanup commands
+  tests.py           Security regression tests
 trunemo/
-├── events/
-│   ├── models.py          # Events, groups, guests, gifts, payments
-│   ├── forms.py           # Input validation and forms
-│   ├── views.py           # Event and account-facing workflows
-│   ├── queries.py         # Filtering and payment aggregation
-│   ├── exports.py         # Excel workbook generation
-│   ├── tests.py           # Django tests
-│   └── static/            # Styles and visual assets
-├── locale/                # Translation catalogs
-├── templates/             # Shared HTML templates
-├── trunemo/
-│   ├── settings.py        # Local development settings
-│   ├── production.py      # Deployment-specific settings
-│   └── urls.py            # Top-level URL routes
-├── docs/
-│   └── screenshots/       # README screenshots (included in this package)
-├── manage.py
-├── requirements.txt
-├── requirements-render.txt
-└── render.yaml
+  settings.py        Local development configuration
+  production.py      Render-specific production configuration
+  urls.py            Application routes
+templates/           Server-rendered pages
+locale/              Hebrew and Russian translation catalogs
+docs/security.md     Security operations guide
+render.yaml          Current deployment configuration
 ```
 
-### Main data relationships
+## Deployment
 
-```text
-User
- └── Event
-      └── GuestGroup
-           ├── Guest
-           └── Gift
-                ├── GiftRecipient → Guest
-                └── Payment → Payer (Guest)
-                            → Covered guests (Guest)
-```
+The current deployment uses **Render + Neon PostgreSQL**. The repository includes a Render blueprint in [render.yaml](render.yaml).
 
-Each event belongs to a user account. Payment totals are calculated from payment records rather than storing a separate editable gift total.
+- Build: `pip install -r requirements-render.txt && python manage.py collectstatic --noinput`
+- Start: `python manage.py migrate --noinput && gunicorn trunemo.wsgi:application --bind 0.0.0.0:$PORT`
+- Settings module: `trunemo.production`
+- Required variables: `DJANGO_SECRET_KEY`, `DATABASE_URL` and `RENDER_EXTERNAL_HOSTNAME`
+- Health endpoint: `/healthz/`
 
-## ☁️ Deployment
+Production settings disable debug mode, serve static files through WhiteNoise and require an encrypted PostgreSQL connection. Keep secrets in the hosting environment.
 
-The live beta is deployed on [Render](https://render.com/). The repository's `render.yaml` specifies a Python web service that:
+The production module currently depends on Render's hostname and proxy configuration. Deploying to another provider requires adapting those settings.
 
-- installs dependencies from `requirements-render.txt`;
-- collects static files during the build;
-- applies Django migrations at startup;
-- serves Django through **Gunicorn**;
-- loads production settings from `trunemo.production`.
+## Current limitations
 
-Production requires `DATABASE_URL` and `DJANGO_SECRET_KEY` (plus the hostname supplied by Render). The production settings turn off Django debug mode, configure HTTPS-related protections, and use **WhiteNoise** for static files.
+- Password recovery is not implemented.
+- Currency conversion and payment processing are outside the current scope.
+- The application is a learning and portfolio project that continues to evolve.
+- Production operator/contact details require configuration; see the operations guide.
 
-**Never commit database credentials, secret keys, or real user data to the repository.**
+## Author and development
 
-## 🚧 Beta notes
-
-Trunemo is an evolving project and may contain bugs or incomplete workflows. **Password recovery is not yet available** in this version.
-
-For evaluation and testing, use fictional guest information rather than sensitive personal data. Please report reproducible bugs using [GitHub Issues](https://github.com/shiranik13/trunemo/issues).
-
-## 🤖 Development approach
-
-Trunemo was developed with **AI assistance, including OpenAI Codex**, as part of a hands-on learning and portfolio project. Product requirements, interface direction, design feedback, feature prioritization, and iterative evaluation were guided by the project author.
-
-The project is also an opportunity to deepen practical knowledge of Django, databases, software architecture, and testing through its real codebase.
-
-## 💜 Author
-
-**Shiran Kidron**  
+**Shiran Kidron**
 B.Sc. Information Systems student, University of Haifa
+[GitHub: @shiranik13](https://github.com/shiranik13)
 
-- **GitHub:** [@shiranik13](https://github.com/shiranik13)
-- **Live application:** [trunemo.onrender.com](https://trunemo.onrender.com/)
-
----
-
-<div align="center">
-
-**Made with care, curiosity, and a purple elephant. 🐘💜**
-
-</div>
+I use this project to practice relational modeling, Django development, deployment and testing around a concrete use case. Development included AI assistance with OpenAI Codex. I guided the product requirements, interface direction, feature priorities and iterative evaluation.
