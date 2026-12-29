@@ -1,5 +1,6 @@
 """Readable event reports with explicit payment coverage and linked totals."""
 import math
+from copy import copy
 from collections import defaultdict
 
 from django.utils.translation import get_language_bidi, gettext as _
@@ -94,6 +95,29 @@ def finish_table(sheet, end, last):
     sheet.freeze_panes = f"E{FIRST_ROW}"
     sheet.print_title_rows = f"1:{HEADER_ROW}"
     sheet.print_area = f"B2:{get_column_letter(end)}{max(FIRST_ROW, last)}"
+    style_records(sheet, FIRST_ROW, last, end, group_column=3)
+
+
+def style_records(sheet, first, last, end, *, group_column=None):
+    """Keep each record readable across long names, notes and split payments."""
+    previous_group = None
+    for index in range(first, last + 1):
+        group = sheet.cell(index, group_column).value if group_column else None
+        starts_group = group_column is not None and index > first and group != previous_group
+        for column in range(2, end + 1):
+            cell = sheet.cell(index, column)
+            cell.fill = PatternFill("solid", fgColor="FFFFFF" if index % 2 else "EEF3E8")
+            cell.border = Border(
+                top=Side(style="medium", color="B9C7AF") if starts_group else Side(),
+                bottom=Side(style="thin", color="CBD5C2"),
+                left=Side(style="thin", color="E0E6DA"),
+                right=Side(style="thin", color="E0E6DA"),
+            )
+            alignment = copy(cell.alignment)
+            alignment.vertical = "top"
+            cell.alignment = alignment
+        sheet.row_dimensions[index].height = max(32, sheet.row_dimensions[index].height or 26)
+        previous_group = group
 
 
 def formula(sheet, address, value):
@@ -231,6 +255,7 @@ def build_event_workbook(event, gifts, method="", currency="", *, scope=None):
             )
     if not payments:
         banner(summary, 15, _("No payments recorded"), 7)
+    style_records(summary, 15, 14 + len(codes), 7)
 
     heading = max(18, 17 + len(codes))
     banner(summary, heading, _("Payment breakdown"), 7, fill=SAGE)
@@ -240,6 +265,7 @@ def build_event_workbook(event, gifts, method="", currency="", *, scope=None):
         row(summary, index, [label, code, None, None], fill="FFFFFF" if index % 2 else "F7F9F5")
         for column in ("D", "E"):
             formula(summary, f"{column}{index}", payment_sum(details, last, f"$C{index}", f"{column}" + "$" + str(heading + 1), method=label))
+    style_records(summary, heading + 2, heading + 1 + len(methods), 5)
     bottom = heading + len(methods) + 3
     banner(summary, bottom, _("Change amounts and statuses in Payment details to update the monetary summaries. Changes are not saved to the website."), 7)
     summary.row_dimensions[bottom].height = 36
