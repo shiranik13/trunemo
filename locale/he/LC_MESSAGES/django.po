@@ -1015,3 +1015,84 @@ msgstr "אין תשלומים שהתקבלו"
 
 msgid "Enter the guest names and mark anyone with a received or pending payment."
 msgstr "מוסיפים את שמות האורחים ומסמנים מי שילם או שהתשלום שלו ממתין לקבלה."
+
+msgid "Gifts by group"
+msgstr "מתנות לפי קבוצה"
+
+msgid "Payment details"
+msgstr "פירוט תשלומים"
+
+msgid "Gift number"
+msgstr "מס׳ מתנה"
+
+msgid "Payers"
+msgstr "משלמים"
+
+msgid "Number of guests"
+msgstr "מס׳ אורחים"
+
+msgid "Payment note"
+msgstr "הערה לתשלום"
+
+msgid "Not specified"
+msgstr "לא צוין"
+
+msgid "Unique guests"
+msgstr "מס׳ אורחים"
+
+msgid "Recorded total"
+msgstr "סה״כ נרשם"
+
+msgid "Gift note"
+msgstr "הערה למתנה"
+
+msgid "Some payments have no guest assignment"
+msgstr "חלק מהתשלומים ללא שיוך אורחים"
+
+msgid "Filtered report"
+msgstr "דוח מסונן"
+
+msgid "All gifts and payments"
+msgstr "כל המתנות והתשלומים"
+
+msgid "Gifts in report"
+msgstr "מתנות בדוח"
+
+msgid "Payments in report"
+msgstr "תשלומים בדוח"
+
+msgid "Groups in report"
+msgstr "קבוצות בדוח"
+
+msgid "Unique assigned guests"
+msgstr "אורחים שנרשמו עבורם תשלומים"
+
+msgid "Unassigned payments"
+msgstr "תשלומים שלא צוין עבור מי"
+
+msgid "Amounts by currency"
+msgstr "סכומים לפי מטבע"
+
+msgid "Received payments"
+msgstr "תשלומים שהתקבלו"
+
+msgid "Pending payments"
+msgstr "תשלומים ממתינים"
+
+msgid "No payments recorded"
+msgstr "לא נרשמו תשלומים"
+
+msgid "One row per payment. Guest counts can repeat between payments. No amount is allocated to individual guests."
+msgstr "כל שורה מציגה תשלום אחד ועבור מי הוא נרשם. הסכום הוא לתשלום כולו, ולא לכל אורח בנפרד."
+
+msgid "One row per gift and currency. Guests are counted once within each row; do not add guest counts across rows."
+msgstr "כל שורה מציגה מתנה במטבע אחד. כל אורח נספר פעם אחת בשורה, אך עשוי להופיע בשורות נוספות."
+
+msgid "Amounts are separate by currency. Received totals exclude pending payments. This file is separate from the website."
+msgstr "כאן רואים כמה התקבל וכמה עדיין ממתין, בנפרד לכל מטבע. הקובץ אינו מסונכרן עם האתר."
+
+msgid "Change amounts and statuses in Payment details to update the monetary summaries. Changes are not saved to the website."
+msgstr "עריכת סכומים וסטטוסים בגיליון פירוט תשלומים מעדכנת את סיכומי הכסף בקובץ. השינויים אינם נשמרים באתר."
+
+msgid "Choose a status from the list."
+msgstr "בחרו סטטוס מהרשימה."

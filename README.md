@@ -31,7 +31,8 @@ The interesting part was the data: a family can attend as one group, give severa
 - Mark payments as received or pending, with separate totals for money still expected.
 - Search by guest or payer and filter by group, currency or payment method.
 - Review totals by currency and breakdowns by payment method.
-- Export guest lists, payment details and statistics to Excel.
+- Export a three-sheet gift report: Event summary, Gifts by group and Payment details, with explicit payer-to-guest assignments and formula-linked totals.
+- Export guest lists separately. Reports follow the selected language, including Hebrew right-to-left layout.
 - Use the interface in English, Hebrew with right-to-left layout, or Russian.
 
 **Trunemo records payments entered by users. It does not process payments or convert currencies.** Amounts in different currencies are reported separately. Pending payments are excluded from received totals and shown separately, including in exports.
@@ -175,7 +176,8 @@ events/
   forms.py           Form validation and related-record selection
   views.py           Account and event workflows
   queries.py         Search, filtering and monetary aggregations
-  exports.py         Excel workbook generation
+  exports.py         Export routes and guest-list workbook
+  gift_export.py     Three-sheet gift report, coverage and linked totals
   tests.py           Workflow and data integrity tests
   static/events/     Styles, scripts, fonts and illustrations
 security/

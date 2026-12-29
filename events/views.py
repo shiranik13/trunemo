@@ -127,7 +127,17 @@ def export_event(request, event_id):
     event = owned_event(request, event_id)
     search, group_id, method = gift_filters(request, event.groups.all())
     currency = selected_currency(request)
-    return event_workbook(event, event_gifts(event, search, group_id, method, currency), method, currency)
+    filters = []
+    if search:
+        filters.append(f"{_('Search')}: {search}")
+    if group_id is not None:
+        filters.append(f"{_('Group name')}: {event.groups.get(pk=group_id).name}")
+    if method:
+        filters.append(f"{_('Payment method')}: {dict(Payment.Method.choices)[method]}")
+    if currency:
+        filters.append(f"{_('Currency')}: {currency}")
+    scope = f"{_('Filtered report')}: {', '.join(filters)}" if filters else _("All gifts and payments")
+    return event_workbook(event, event_gifts(event, search, group_id, method, currency), method, currency, scope=scope)
 
 
 @login_required

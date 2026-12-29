@@ -1035,3 +1035,84 @@ msgstr "Полученных платежей пока нет"
 
 msgid "Enter the guest names and mark anyone with a received or pending payment."
 msgstr "Введите имена гостей и отметьте тех, чей платёж уже получен или ещё ожидается."
+
+msgid "Gifts by group"
+msgstr "Подарки по группам"
+
+msgid "Payment details"
+msgstr "Детали платежей"
+
+msgid "Gift number"
+msgstr "Номер подарка"
+
+msgid "Payers"
+msgstr "Плательщики"
+
+msgid "Number of guests"
+msgstr "Количество гостей"
+
+msgid "Payment note"
+msgstr "Примечание к платежу"
+
+msgid "Not specified"
+msgstr "Не указано"
+
+msgid "Unique guests"
+msgstr "Гости без повторов"
+
+msgid "Recorded total"
+msgstr "Всего записано"
+
+msgid "Gift note"
+msgstr "Примечание к подарку"
+
+msgid "Some payments have no guest assignment"
+msgstr "Для части платежей гости не указаны"
+
+msgid "Filtered report"
+msgstr "Отчёт с фильтрами"
+
+msgid "All gifts and payments"
+msgstr "Все подарки и платежи"
+
+msgid "Gifts in report"
+msgstr "Подарки в отчёте"
+
+msgid "Payments in report"
+msgstr "Платежи в отчёте"
+
+msgid "Groups in report"
+msgstr "Группы в отчёте"
+
+msgid "Unique assigned guests"
+msgstr "Указанные гости без повторов"
+
+msgid "Unassigned payments"
+msgstr "Платежи без указанных гостей"
+
+msgid "Amounts by currency"
+msgstr "Суммы по валютам"
+
+msgid "Received payments"
+msgstr "Полученные платежи"
+
+msgid "Pending payments"
+msgstr "Ожидаемые платежи"
+
+msgid "No payments recorded"
+msgstr "Платежей пока нет"
+
+msgid "One row per payment. Guest counts can repeat between payments. No amount is allocated to individual guests."
+msgstr "Каждая строка - один платёж. Гости могут повторяться в разных платежах. Сумма не распределяется между гостями."
+
+msgid "One row per gift and currency. Guests are counted once within each row; do not add guest counts across rows."
+msgstr "Каждая строка - подарок в одной валюте. Внутри строки каждый гость учтён один раз. Не складывайте количество гостей из разных строк."
+
+msgid "Amounts are separate by currency. Received totals exclude pending payments. This file is separate from the website."
+msgstr "Суммы приведены отдельно по валютам. Ожидаемые платежи не входят в полученные суммы. Файл не синхронизируется с сайтом."
+
+msgid "Change amounts and statuses in Payment details to update the monetary summaries. Changes are not saved to the website."
+msgstr "Изменение сумм и статусов на листе «Детали платежей» обновляет денежные итоги в файле. На сайте эти изменения не сохраняются."
+
+msgid "Choose a status from the list."
+msgstr "Выберите статус из списка."

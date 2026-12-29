@@ -126,24 +126,24 @@ class PaymentReceiptTests(TestCase):
         Payment.objects.create(gift=self.gift, payer=self.guest, amount=25, method="app", app_name="=1+1", notes="=2+2", status="pending")
         response = self.client.get(reverse("event_export", args=[self.event.pk]))
         workbook = load_workbook(BytesIO(b"".join(response.streaming_content)))
-        sheet = workbook["Payments"]
-        self.assertEqual(sheet["F2"].value, "Received")
-        self.assertEqual(sheet["F3"].value, "Pending receipt")
-        self.assertEqual(sheet["G3"].value, "=1+1")
-        self.assertEqual(sheet["H3"].value, "=2+2")
-        self.assertEqual(sheet["G3"].data_type, "s")
-        self.assertEqual(sheet["H3"].data_type, "s")
-        stats = workbook["Statistics"]
-        self.assertEqual(stats["C8"].value, 100)
-        heading = next(row[0].row for row in stats if row[0].value == "Pending receipt")
-        self.assertEqual(stats.cell(heading + 1, 3).value, 25)
+        sheet = workbook["Payment details"]
+        self.assertEqual(sheet["J9"].value, "Received")
+        self.assertEqual(sheet["J10"].value, "Pending receipt")
+        self.assertEqual(sheet["I10"].value, "Other payment app: =1+1")
+        self.assertEqual(sheet["K10"].value, "=2+2")
+        self.assertEqual(sheet["I10"].data_type, "s")
+        self.assertEqual(sheet["K10"].data_type, "s")
+        stats = workbook["Event summary"]
+        self.assertEqual(stats["B15"].value, "ILS")
+        self.assertTrue(stats["C15"].value.startswith("=SUMIFS("))
+        self.assertTrue(stats["D15"].value.startswith("=SUMIFS("))
 
     def test_pending_only_export_does_not_report_received_money(self):
         Payment.objects.create(gift=self.gift, payer=self.guest, amount=40, method="check", status="pending")
         response = self.client.get(reverse("event_export", args=[self.event.pk]))
-        stats = load_workbook(BytesIO(b"".join(response.streaming_content)))["Statistics"]
-        self.assertEqual(stats["A8"].value, "No received payments")
-        self.assertIn("Pending receipt", [row[0].value for row in stats])
+        stats = load_workbook(BytesIO(b"".join(response.streaming_content)))["Event summary"]
+        self.assertEqual(stats["D14"].value, "Pending receipt")
+        self.assertTrue(stats["D15"].value.startswith("=SUMIFS("))
         self.assertEqual(event_gifts(self.event).get().currency_totals, [])
 
     def test_payment_form_and_notes_render_in_each_language(self):

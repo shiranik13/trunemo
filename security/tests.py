@@ -202,7 +202,13 @@ class SecurityTests(TestCase):
         for route in ("guest_export", "event_export"):
             response = self.client.get(reverse(route, args=[event.pk]))
             workbook = load_workbook(BytesIO(b"".join(response.streaming_content)))
-            self.assertFalse(any(cell.data_type == "f" for sheet in workbook for row in sheet for cell in row))
+            for sheet in workbook:
+                for row in sheet:
+                    for cell in row:
+                        if cell.value == "=1+1":
+                            self.assertEqual(cell.data_type, "s")
+                        if cell.data_type == "f":
+                            self.assertTrue(cell.value.startswith(("=SUMIFS(", "=SUM(", "=COUNTIFS(")))
 
     def test_bad_host_and_external_login_redirect_are_rejected(self):
         self.assertEqual(self.client.get(reverse("home"), HTTP_HOST="foreign.example").status_code, 400)

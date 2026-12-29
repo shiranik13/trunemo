@@ -161,19 +161,19 @@ class TrunemoTests(TestCase):
 
         response = self.client.get(reverse("event_export", args=[event.pk]))
         workbook = load_workbook(BytesIO(b"".join(response.streaming_content)))
-        self.assertEqual(workbook.sheetnames, ["Payments", "Statistics"])
-        self.assertEqual(workbook["Payments"]["D2"].value, 120.25)
-        self.assertEqual(workbook["Payments"].max_row, 3)
-        self.assertEqual(workbook["Payments"]["C2"].alignment.readingOrder, 0)
+        self.assertEqual(workbook.sheetnames, ["Event summary", "Gifts by group", "Payment details"])
+        self.assertEqual(workbook["Payment details"]["G9"].value, 120.25)
+        self.assertEqual(workbook["Payment details"].max_row, 10)
+        self.assertEqual(workbook["Payment details"]["E9"].alignment.readingOrder, 0)
 
         hebrew_response = self.client.get(
             reverse("event_export", args=[event.pk]), HTTP_ACCEPT_LANGUAGE="he",
         )
-        hebrew_sheet = load_workbook(BytesIO(b"".join(hebrew_response.streaming_content))).active
+        hebrew_sheet = load_workbook(BytesIO(b"".join(hebrew_response.streaming_content)))["פירוט תשלומים"]
         self.assertTrue(hebrew_sheet.sheet_view.rightToLeft)
-        self.assertEqual(hebrew_sheet["C2"].value, workbook["Payments"]["C2"].value)
-        self.assertEqual(hebrew_sheet["C2"].alignment.horizontal, "right")
-        self.assertEqual(hebrew_sheet["C2"].alignment.readingOrder, 2)
+        self.assertEqual(hebrew_sheet["E9"].value, workbook["Payment details"]["E9"].value)
+        self.assertEqual(hebrew_sheet["E9"].alignment.horizontal, "right")
+        self.assertEqual(hebrew_sheet["E9"].alignment.readingOrder, 2)
 
         payment = gift.payments.order_by("pk").first()
         payment_args = [*gift_args, payment.pk]
@@ -186,9 +186,10 @@ class TrunemoTests(TestCase):
         self.assertFalse(self.client.get(detail_url, {"currency": "EUR", "method": "transfer"}).context["gifts"])
         filtered_export = self.client.get(reverse("event_export", args=[event.pk]), {"currency": "EUR"})
         filtered_workbook = load_workbook(BytesIO(b"".join(filtered_export.streaming_content)))
-        self.assertEqual(filtered_workbook["Payments"].max_row, 2)
-        self.assertEqual(filtered_workbook["Payments"]["D2"].value, 20.25)
-        self.assertEqual(filtered_workbook["Statistics"]["C8"].value, 20.25)
+        self.assertEqual(filtered_workbook["Payment details"].max_row, 9)
+        self.assertEqual(filtered_workbook["Payment details"]["G9"].value, 20.25)
+        self.assertEqual(filtered_workbook["Event summary"]["B15"].value, "EUR")
+        self.assertTrue(filtered_workbook["Event summary"]["C15"].value.startswith("=SUMIFS("))
         self.client.post(reverse("payment_delete", args=payment_args))
         self.assertEqual(self.client.get(statistics_url).context["total"], [("₪", Decimal("79.75"))])
         response = self.client.post(add_url, {
@@ -243,8 +244,8 @@ class TrunemoTests(TestCase):
         self.assertEqual(gift.payments.get(method="card", amount=25).covered_guests.count(), 2)
         self.assertEqual(gift.payments.get(method="cash").covered_guests.count(), 2)
         export = self.client.get(reverse("event_export", args=[event.pk]), {"method": "cash"})
-        sheet = load_workbook(BytesIO(b"".join(export.streaming_content))).active
-        self.assertEqual(list(sheet.values)[1:], [("Family", "Ari", "2 (Ari, Lee)", 150, "Cash", "Received", None, None)])
+        sheet = load_workbook(BytesIO(b"".join(export.streaming_content)))["Payment details"]
+        self.assertEqual(list(sheet.iter_rows(min_row=9, min_col=2, max_col=11, values_only=True)), [("Family", gift.pk, "Ari", "Ari\nLee", 2, 150, "ILS", "Cash", "Received", None)])
 
     def test_owner_scope_and_invalid_related_records(self):
         users = get_user_model().objects
