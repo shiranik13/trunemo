@@ -92,10 +92,17 @@ class Gift(models.Model):
 
     @property
     def currency_totals(self):
+        return self._currency_totals("total")
+
+    @property
+    def pending_currency_totals(self):
+        return self._currency_totals("pending")
+
+    def _currency_totals(self, prefix):
         return [
             (symbol, amount)
             for code, symbol in Payment.Currency.choices
-            if (amount := getattr(self, f"total_{code.lower()}"))
+            if (amount := getattr(self, f"{prefix}_{code.lower()}"))
         ]
 
 
@@ -125,8 +132,15 @@ class Payment(models.Model):
         CARD = "card", _("Credit card")
         TRANSFER = "transfer", _("Bank transfer")
         CHECK = "check", _("Check")
-        APP = "app", _("Payment app")
+        BIT = "bit", _("Bit")
+        PAYBOX = "paybox", _("PayBox")
+        PAYPAL = "paypal", _("PayPal")
+        APP = "app", _("Other payment app")
         OTHER = "other", _("Other")
+
+    class Status(models.TextChoices):
+        RECEIVED = "received", _("Received")
+        PENDING = "pending", _("Pending receipt")
 
     gift = models.ForeignKey(Gift, on_delete=models.CASCADE, related_name="payments")
     payer = models.ForeignKey(Guest, on_delete=models.RESTRICT, related_name="payments")
@@ -135,7 +149,17 @@ class Payment(models.Model):
     currency = models.CharField(max_length=3, choices=Currency.choices, default=Currency.ILS)
     method = models.CharField(max_length=12, choices=Method.choices)
 
+    app_name = models.CharField(max_length=80, blank=True)
+    notes = models.TextField(max_length=1000, blank=True)
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.RECEIVED)
+
+    @property
+    def method_label(self):
+        label = str(self.get_method_display())
+        return f"{label}: {self.app_name}" if self.method == self.Method.APP and self.app_name else label
+
     class Meta:
         constraints = [
             models.CheckConstraint(condition=models.Q(amount__gt=0), name="positive_payment_amount"),
+            models.CheckConstraint(condition=models.Q(status__in=["received", "pending"]), name="valid_payment_status"),
         ]

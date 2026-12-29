@@ -973,3 +973,45 @@ msgstr "השימוש באתר חינמי. אני מקווה שהוא יעשה ל
 
 msgid "Curious about the code? You can find it on GitHub."
 msgstr "אם מעניין אתכם להציץ בקוד, הוא נמצא ב-GitHub."
+
+msgid "Bit"
+msgstr "ביט"
+
+msgid "PayBox"
+msgstr "פייבוקס"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Other payment app"
+msgstr "אפליקציית תשלום אחרת"
+
+msgid "App name (optional)"
+msgstr "שם האפליקציה (לא חובה)"
+
+msgid "Payment note (optional)"
+msgstr "הערה לתשלום (לא חובה)"
+
+msgid "Payment status"
+msgstr "סטטוס התשלום"
+
+msgid "Received"
+msgstr "התקבל"
+
+msgid "Pending receipt"
+msgstr "ממתין לקבלה"
+
+msgid "Received for matching gifts"
+msgstr "התקבל עבור המתנות המתאימות"
+
+msgid "Received payments only"
+msgstr "תשלומים שהתקבלו בלבד"
+
+msgid "Not included in received totals"
+msgstr "לא נכלל בסכום שהתקבל"
+
+msgid "No received payments"
+msgstr "אין תשלומים שהתקבלו"
+
+msgid "Enter the guest names and mark anyone with a received or pending payment."
+msgstr "מוסיפים את שמות האורחים ומסמנים מי שילם או שהתשלום שלו ממתין לקבלה."

@@ -51,7 +51,7 @@ def dashboard(request):
         "featured_event": featured_event, "guest_count": guest_count,
         "gift_count": gifts.count(),
         "recent_gifts": gifts.select_related("group__event").annotate(
-            **gift_currency_totals(),
+            **gift_currency_totals(), **gift_currency_totals(status=Payment.Status.PENDING, prefix="pending"),
         ).order_by("-pk")[:4],
     })
 
@@ -76,12 +76,13 @@ def event_actions(request, event_id):
     payments = filter_payments(Payment.objects.select_related("payer"), method, currency)
     matching_payments = payments.filter(gift__in=gifts)
     results_totals, _ = payment_totals(matching_payments)
+    pending_totals, _ = payment_totals(matching_payments, status=Payment.Status.PENDING)
     return render(request, "events/event_actions.html", {
         "event": event, "groups": groups, "gifts": gifts.prefetch_related(Prefetch("payments", queryset=payments)), "search": search,
         "group_id": group_id, "method": method, "methods": Payment.Method.choices,
         "is_filtered": bool(search or group_id is not None or method or currency),
         "currency": currency, "currencies": currency_choices(),
-        "results_totals": results_totals,
+        "results_totals": results_totals, "pending_totals": pending_totals,
     })
 
 
@@ -102,9 +103,11 @@ def selected_currency(request):
 def event_statistics(request, event_id):
     event = owned_event(request, event_id)
     currency = selected_currency(request)
-    total, breakdown = payment_totals(filter_payments(Payment.objects.filter(gift__group__event=event), currency=currency))
+    payments = filter_payments(Payment.objects.filter(gift__group__event=event), currency=currency)
+    total, breakdown = payment_totals(payments)
+    pending_total, _ = payment_totals(payments, status=Payment.Status.PENDING)
     return render(request, "events/statistics.html", {
-        "event": event, "total": total, "breakdown": breakdown,
+        "event": event, "total": total, "breakdown": breakdown, "pending_total": pending_total,
         "currency": currency, "currencies": currency_choices(),
     })
 
@@ -237,8 +240,8 @@ def manage_group(request, event_id, group_id=None, delete=False):
                     for guest, entry in payers:
                         covered = [guests[key] for key in entry["covered"]]
                         covered = covered or (list(guests.values()) if len(payers) == 1 else [guest])
-                        for amount, method, currency in entry["payments"]:
-                            payment = Payment.objects.create(gift=gift, payer=guest, amount=amount, method=method, currency=currency)
+                        for values in entry["payments"]:
+                            payment = Payment.objects.create(gift=gift, payer=guest, **values)
                             payment.covered_guests.set(covered)
                 record_event_activity(group)
             return redirect(back_url)

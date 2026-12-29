@@ -993,3 +993,45 @@ msgstr "Сайт бесплатный. Надеюсь, с ним вам буде
 
 msgid "Curious about the code? You can find it on GitHub."
 msgstr "Если интересно посмотреть код, он есть на GitHub."
+
+msgid "Bit"
+msgstr "Bit"
+
+msgid "PayBox"
+msgstr "PayBox"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Other payment app"
+msgstr "Другое платёжное приложение"
+
+msgid "App name (optional)"
+msgstr "Название приложения (необязательно)"
+
+msgid "Payment note (optional)"
+msgstr "Примечание к платежу (необязательно)"
+
+msgid "Payment status"
+msgstr "Статус платежа"
+
+msgid "Received"
+msgstr "Получен"
+
+msgid "Pending receipt"
+msgstr "Ожидается"
+
+msgid "Received for matching gifts"
+msgstr "Получено по найденным подаркам"
+
+msgid "Received payments only"
+msgstr "Только полученные платежи"
+
+msgid "Not included in received totals"
+msgstr "Не входит в полученную сумму"
+
+msgid "No received payments"
+msgstr "Полученных платежей пока нет"
+
+msgid "Enter the guest names and mark anyone with a received or pending payment."
+msgstr "Введите имена гостей и отметьте тех, чей платёж уже получен или ещё ожидается."

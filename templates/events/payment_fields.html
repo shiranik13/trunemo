@@ -1,0 +1,10 @@
+<div data-payment-fields>
+    <div class="group-payment-fields">
+        <div>{{ payment.amount.as_field_group }}</div>
+        <div>{{ payment.currency.as_field_group }}</div>
+        <div data-payment-method>{{ payment.method.as_field_group }}</div>
+    </div>
+    <div data-payment-app>{{ payment.app_name.as_field_group }}</div>
+    {{ payment.status.as_field_group }}
+    {{ payment.notes.as_field_group }}
+</div>

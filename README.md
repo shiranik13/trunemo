@@ -27,12 +27,14 @@ The interesting part was the data: a family can attend as one group, give severa
 - Create multiple events with dates, venues and notes.
 - Organize guests into named groups, with individual guest records.
 - Record gifts with multiple payments, payers and covered guests.
+- Choose cash, card, bank transfer, check, Bit, PayBox, PayPal or another app; add a payment note.
+- Mark payments as received or pending, with separate totals for money still expected.
 - Search by guest or payer and filter by group, currency or payment method.
 - Review totals by currency and breakdowns by payment method.
 - Export guest lists, payment details and statistics to Excel.
 - Use the interface in English, Hebrew with right-to-left layout, or Russian.
 
-**Trunemo records payments entered by users. It does not process payments or convert currencies.** Amounts in different currencies are reported separately.
+**Trunemo records payments entered by users. It does not process payments or convert currencies.** Amounts in different currencies are reported separately. Pending payments are excluded from received totals and shown separately, including in exports.
 
 ## Engineering decisions
 

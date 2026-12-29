@@ -11,14 +11,15 @@ const payerSelector = '[data-guest-details] input[type="checkbox"]';
 
 function updatePaymentRows(row, payments = true) {
     const selected = payments && row.querySelector(payerSelector).checked;
-    for (const field of row.querySelectorAll("[data-guest-payment] input, [data-guest-payment] select")) {
+    for (const field of row.querySelectorAll("[data-guest-payment] input, [data-guest-payment] select, [data-guest-payment] textarea")) {
         field.disabled = !selected;
     }
     const extras = Array.from(row.querySelectorAll("[data-extra-payment]"));
     row.querySelector("[data-add-payment]").hidden = extras.every((extra) => !extra.hidden);
     for (const extra of extras) {
-        for (const field of extra.querySelectorAll("input, select")) field.disabled = !selected || extra.hidden;
+        for (const field of extra.querySelectorAll("input, select, textarea")) field.disabled = !selected || extra.hidden;
     }
+    row.dispatchEvent(new Event("payment-fields-updated", { bubbles: true }));
 }
 
 function activeRows() {
@@ -40,7 +41,7 @@ rows.addEventListener("click", (event) => {
         const row = remove.closest("[data-guest-row]");
         row.setAttribute("data-deleted", "");
         row.hidden = true;
-        for (const field of row.querySelectorAll("input, select")) field.disabled = true;
+        for (const field of row.querySelectorAll("input, select, textarea")) field.disabled = true;
         const deletion = row.querySelector('input[name$="-DELETE"]');
         deletion.disabled = false;
         deletion.value = "on";

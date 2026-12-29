@@ -17,6 +17,7 @@
 <section class="panel">
     {% if gift.description %}<p><strong>{% translate "Note" %}</strong> {{ gift.description }}</p>{% endif %}
     <p><strong>{% translate "Total received" %}</strong> {% include "events/currency_amounts.html" with amounts=gift.currency_totals only %}</p>
+    {% if gift.pending_currency_totals %}<p><strong>{% translate "Pending receipt" %}</strong> {% include "events/currency_amounts.html" with amounts=gift.pending_currency_totals only %}</p>{% endif %}
 </section>
 <section class="panel">
     <div class="heading section-heading">
@@ -26,7 +27,7 @@
     <ul class="records">
         {% for payment in payments %}
             <li>
-                <div><strong><bdi>{{ payment.get_currency_display }}{{ payment.amount|floatformat:"2g" }}</bdi></strong><span class="muted">{{ payment.payer }} · {{ payment.get_method_display }}</span></div>
+                <div><strong><bdi>{{ payment.get_currency_display }}{{ payment.amount|floatformat:"2g" }}</bdi></strong><span class="muted">{{ payment.payer }} · {{ payment.method_label }} · {{ payment.get_status_display }}</span>{% if payment.notes %}<span class="muted">{{ payment.notes|linebreaksbr }}</span>{% endif %}</div>
                 <div class="actions">
                     <a href="{% url 'payment_edit' event.pk gift.pk payment.pk %}">{% translate "Edit" %}</a>
                     <a class="danger-link" href="{% url 'payment_delete' event.pk gift.pk payment.pk %}">{% translate "Delete" %}</a>

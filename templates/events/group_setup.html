@@ -13,7 +13,7 @@
             {{ form.name.as_field_group }}
             {{ form.icon.as_field_group }}
             <h2>{% translate "Guests" %}</h2>
-            <p>{% translate "Enter the guest names. If a gift has already been received, mark who contributed." %}</p>
+            <p>{% translate "Enter the guest names and mark anyone with a received or pending payment." %}</p>
             <p class="muted">{% translate "You can save the group now and record gifts and payments later using Add gift in the group menu." %}</p>
         </div>
         <h2 data-payment-heading hidden>{% translate "Payments" %}</h2>
@@ -36,6 +36,7 @@
         </div>
     </form>
 </section>
-<script src="{% static 'events/group-setup.js' %}?v=8" defer></script>
+<script src="{% static 'events/group-setup.js' %}?v=9" defer></script>
+<script src="{% static 'events/payment-fields.js' %}?v=1" defer></script>
 {% endblock %}
 

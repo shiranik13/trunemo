@@ -244,7 +244,7 @@ class TrunemoTests(TestCase):
         self.assertEqual(gift.payments.get(method="cash").covered_guests.count(), 2)
         export = self.client.get(reverse("event_export", args=[event.pk]), {"method": "cash"})
         sheet = load_workbook(BytesIO(b"".join(export.streaming_content))).active
-        self.assertEqual(list(sheet.values)[1:], [("Family", "Ari", "2 (Ari, Lee)", 150, "Cash")])
+        self.assertEqual(list(sheet.values)[1:], [("Family", "Ari", "2 (Ari, Lee)", 150, "Cash", "Received", None, None)])
 
     def test_owner_scope_and_invalid_related_records(self):
         users = get_user_model().objects

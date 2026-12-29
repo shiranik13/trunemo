@@ -3,12 +3,14 @@ from django.db.models import Q, Sum
 from .models import Gift, Payment
 
 
-def gift_currency_totals(method="", selected_currency=""):
-    payment_filter = Q(payments__method=method) if method else Q()
+def gift_currency_totals(method="", selected_currency="", *, status=Payment.Status.RECEIVED, prefix="total"):
+    payment_filter = Q(payments__status=status)
+    if method:
+        payment_filter &= Q(payments__method=method)
     if selected_currency:
         payment_filter &= Q(payments__currency=selected_currency)
     return {
-        f"total_{currency.lower()}": Sum("payments__amount", filter=Q(payments__currency=currency) & payment_filter, default=0)
+        f"{prefix}_{currency.lower()}": Sum("payments__amount", filter=Q(payments__currency=currency) & payment_filter, default=0)
         for currency in Payment.Currency.values
     }
 
@@ -34,6 +36,7 @@ def event_gifts(event, search="", group_id=None, method="", currency=""):
         gifts = gifts.filter(pk__in=matches.values("pk"))
     return gifts.select_related("group").prefetch_related("recipients").annotate(
         **gift_currency_totals(method, currency),
+        **gift_currency_totals(method, currency, status=Payment.Status.PENDING, prefix="pending"),
     ).order_by("-pk")
 
 
@@ -45,7 +48,8 @@ def filter_payments(payments, method="", currency=""):
     return payments
 
 
-def payment_totals(payments):
+def payment_totals(payments, *, status=Payment.Status.RECEIVED):
+    payments = payments.filter(status=status)
     amounts = dict(
         ((method, currency), total)
         for method, currency, total in payments.order_by().values("method", "currency").annotate(total=Sum("amount")).values_list(

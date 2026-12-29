@@ -2,6 +2,7 @@
 {% load i18n static %}
 {% block title %}{{ title }} | Trunemo{% endblock %}
 {% block extra_head %}
+{% if payment_form or form.status %}<script src="{% static 'events/payment-fields.js' %}?v=1" defer></script>{% endif %}
 {% if form.event_date %}
     <link rel="preload" as="image" href="{% static 'events/event-icons.png' %}">
     <link rel="stylesheet" href="{% static 'events/vendor/flatpickr/flatpickr.min.css' %}">
@@ -29,10 +30,7 @@
         {% if payment_form %}
             {{ payment_form.non_field_errors }}
             {{ payment_form.payer.as_field_group }}
-            <div class="group-payment-fields">
-                <div>{{ payment_form.amount.as_field_group }}</div><div>{{ payment_form.currency.as_field_group }}</div>
-                <div>{{ payment_form.method.as_field_group }}</div>
-            </div>
+            {% include "events/payment_fields.html" with payment=payment_form %}
             {{ payment_form.covered_guests.as_field_group }}
         {% endif %}
         {% if form.event_date %}
@@ -42,6 +40,11 @@
                     <div class="event-field event-field--{{ field.name }}">{{ field.as_field_group }}</div>
                 {% endfor %}
             </div>
+        {% elif form.status %}
+            {{ form.non_field_errors }}
+            {{ form.payer.as_field_group }}
+            {% include "events/payment_fields.html" with payment=form %}
+            {{ form.covered_guests.as_field_group }}
         {% else %}
             {{ form.as_div }}
         {% endif %}
@@ -61,7 +64,7 @@
             <ul class="records">
                 {% for payment in editing_gift.payments.all %}
                     <li>
-                        <div><strong><bdi>{{ payment.get_currency_display }}{{ payment.amount|floatformat:"2g" }}</bdi></strong><span class="muted">{{ payment.payer }} · {{ payment.get_method_display }}</span></div>
+                        <div><strong><bdi>{{ payment.get_currency_display }}{{ payment.amount|floatformat:"2g" }}</bdi></strong><span class="muted">{{ payment.payer }} · {{ payment.method_label }} · {{ payment.get_status_display }}</span>{% if payment.notes %}<span class="muted">{{ payment.notes|linebreaksbr }}</span>{% endif %}</div>
                         <a class="button secondary" href="{% url 'payment_edit' gift_group.event_id editing_gift.pk payment.pk %}">{% translate "Edit payment" %}</a>
                     </li>
                 {% empty %}

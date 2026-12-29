@@ -22,7 +22,7 @@ def event_workbook(event, gifts, method, currency=""):
     rtl = get_language_bidi()
     sheet.sheet_view.rightToLeft = rtl
     people_alignment = Alignment(wrap_text=True, horizontal="right", readingOrder=2) if rtl else Alignment(wrap_text=True)
-    sheet.append([_("Group name"), _("Payer name"), _("Number of people"), _("Amount"), _("Payment method")])
+    sheet.append([_("Group name"), _("Payer name"), _("Number of people"), _("Amount"), _("Payment method"), _("Payment status"), _("App name (optional)"), _("Payment note (optional)")])
     for payment in payments:
         covered = list(payment.covered_guests.all())
         if not covered and len(payment.gift.payments.all()) == 1:
@@ -30,9 +30,9 @@ def event_workbook(event, gifts, method, currency=""):
         names = ", ".join(guest.name for guest in covered)
         sheet.append([
             payment.gift.group.name, payment.payer.name, f"{len(covered)} ({names})" if covered else None,
-            payment.amount, str(payment.get_method_display()),
+            payment.amount, str(payment.get_method_display()), str(payment.get_status_display()), payment.app_name, payment.notes,
         ])
-        for column in ("A", "B", "E"):
+        for column in ("A", "B", "E", "F", "G", "H"):
             sheet[f"{column}{sheet.max_row}"].data_type = "s"
         sheet[f"D{sheet.max_row}"].number_format = currency_format(payment.get_currency_display())
         sheet[f"C{sheet.max_row}"].alignment = people_alignment
@@ -43,6 +43,7 @@ def event_workbook(event, gifts, method, currency=""):
         cell.font = Font(bold=True)
         sheet.column_dimensions[cell.column_letter].width = 22
     sheet.column_dimensions["C"].width = 36
+    sheet.column_dimensions["H"].width = 50
     add_gift_statistics(workbook, event, payments)
     return workbook_download(workbook, event, _("Gifts"))
 
@@ -85,19 +86,26 @@ def add_gift_statistics(workbook, event, payments):
     totals, breakdown = payment_totals(payments)
     band(7, _("Total received"), "FFCB4C", "38213E", 14, 30)
     if not totals:
-        band(8, _("No gifts recorded yet"), "FAF1DD", "38213E", 11, 28)
-        return
+        band(8, _("No received payments"), "FAF1DD", "38213E", 11, 28)
 
     codes = {symbol: code for code, symbol in Payment.Currency.choices}
     for row, (symbol, amount) in enumerate(totals, start=8):
         table_row(row, [_("Currency"), codes[symbol], amount], "FAF1DD", bold=True, symbol=symbol)
 
-    heading = 9 + len(totals)
-    band(heading, _("Payment breakdown"), "59346B", "FFFFFF", 14, 30)
-    table_row(heading + 1, [_("Payment method"), _("Currency"), _("Amount")], "EBDDF3", bold=True)
-    for index, (label, symbol, amount) in enumerate(breakdown):
-        fill = "F7EFFB" if index % 2 == 0 else "FFFAEC"
-        table_row(heading + 2 + index, [str(label), codes[symbol], amount], fill, symbol=symbol)
+    if breakdown:
+        heading = 9 + len(totals)
+        band(heading, _("Payment breakdown"), "59346B", "FFFFFF", 14, 30)
+        table_row(heading + 1, [_("Payment method"), _("Currency"), _("Amount")], "EBDDF3", bold=True)
+        for index, (label, symbol, amount) in enumerate(breakdown):
+            fill = "F7EFFB" if index % 2 == 0 else "FFFAEC"
+            table_row(heading + 2 + index, [str(label), codes[symbol], amount], fill, symbol=symbol)
+
+    pending = payment_totals(payments, status=Payment.Status.PENDING)[0]
+    if pending:
+        heading = stats.max_row + 2
+        band(heading, _("Pending receipt"), "EBDDF3", "38213E", 14, 30)
+        for row, (symbol, amount) in enumerate(pending, start=heading + 1):
+            table_row(row, [_("Currency"), codes[symbol], amount], "F7EFFB", symbol=symbol)
 
 
 def currency_format(symbol):

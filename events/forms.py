@@ -105,36 +105,49 @@ class GroupGuestEntry(forms.Form):
     )
     method = forms.ChoiceField(label=_("Payment method"), choices=[("", "---------"), *Payment.Method.choices], required=False)
     currency = forms.ChoiceField(label=_("Currency"), choices=Payment.Currency.choices, required=False, widget=forms.Select(attrs={"dir": "ltr"}))
+    app_name = forms.CharField(label=_("App name (optional)"), max_length=80, required=False)
+    notes = forms.CharField(label=_("Payment note (optional)"), max_length=1000, required=False, widget=forms.Textarea(attrs={"rows": 2}))
+    status = forms.ChoiceField(label=_("Payment status"), choices=Payment.Status.choices, initial=Payment.Status.RECEIVED, required=False)
     covered = forms.MultipleChoiceField(label=_("Paid for"), widget=forms.CheckboxSelectMultiple, required=False)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["currency"].choices = currency_choices()
         for index in range(1, self.extra_payment_limit + 1):
-            for field in ("amount", "method", "currency"):
+            for field in ("amount", "method", "currency", "app_name", "notes", "status"):
                 self.fields[f"{field}_{index}"] = deepcopy(self.fields[field])
 
     def extra_payments(self):
-        return [(self[f"amount_{index}"], self[f"method_{index}"], self[f"currency_{index}"]) for index in range(1, self.extra_payment_limit + 1)]
+        payments = []
+        for index in range(1, self.extra_payment_limit + 1):
+            fields = {name: self[f"{name}_{index}"] for name in ("amount", "method", "currency", "app_name", "notes", "status")}
+            fields["active"] = any(fields[name].value() or fields[name].errors for name in ("amount", "method", "app_name", "notes")) or bool(fields["status"].errors) or fields["status"].value() == Payment.Status.PENDING
+            payments.append(fields)
+        return payments
 
     def clean(self):
         data = super().clean()
-        if data.get("payer"):
-            for field in ("name", "amount", "method"):
+        if not data.get("payer"):
+            return data
+        if "name" in data and not data["name"]:
+            self.add_error("name", _("This field is required."))
+        payments = []
+        for index in range(self.extra_payment_limit + 1):
+            suffix = f"_{index}" if index else ""
+            values = {name: data.get(f"{name}{suffix}") for name in ("amount", "method", "currency", "app_name", "notes", "status")}
+            active = index == 0 or any(values[name] for name in ("amount", "method", "app_name", "notes")) or values["status"] == Payment.Status.PENDING
+            if not active:
+                continue
+            for name in ("amount", "method"):
+                field = f"{name}{suffix}"
                 if field in data and not data[field]:
                     self.add_error(field, _("This field is required."))
-            payments = [(data.get("amount"), data.get("method"), data.get("currency") or Payment.Currency.ILS)]
-            for index in range(1, self.extra_payment_limit + 1):
-                amount_field = f"amount_{index}"
-                method_field = f"method_{index}"
-                amount, method = data.get(amount_field), data.get(method_field)
-                if amount is not None or method:
-                    if amount is None and amount_field in data:
-                        self.add_error(amount_field, _("This field is required."))
-                    if not method and method_field in data:
-                        self.add_error(method_field, _("This field is required."))
-                    payments.append((amount, method, data.get(f"currency_{index}") or Payment.Currency.ILS))
-            data["payments"] = payments
+            values["currency"] = values["currency"] or Payment.Currency.ILS
+            values["status"] = values["status"] or Payment.Status.RECEIVED
+            values["app_name"] = (values["app_name"] or "") if values["method"] == Payment.Method.APP else ""
+            values["notes"] = values["notes"] or ""
+            payments.append(values)
+        data["payments"] = payments
         return data
 
 
@@ -183,11 +196,22 @@ class PaymentForm(forms.ModelForm):
     def clean_currency(self):
         return self.cleaned_data["currency"] or self.instance.currency
 
+    status = forms.ChoiceField(label=_("Payment status"), choices=Payment.Status.choices, required=False, initial=Payment.Status.RECEIVED)
+
+    def clean_status(self):
+        return self.cleaned_data["status"] or self.instance.status
+
+    def clean(self):
+        data = super().clean()
+        if data.get("method") != Payment.Method.APP:
+            data["app_name"] = ""
+        return data
+
     class Meta:
         model = Payment
-        fields = ["payer", "amount", "currency", "method", "covered_guests"]
-        labels = {"amount": _("Amount"), "method": _("Payment method"), "covered_guests": _("Paid for")}
-        widgets = {"covered_guests": forms.CheckboxSelectMultiple}
+        fields = ["payer", "amount", "currency", "method", "app_name", "status", "notes", "covered_guests"]
+        labels = {"amount": _("Amount"), "method": _("Payment method"), "app_name": _("App name (optional)"), "notes": _("Payment note (optional)"), "covered_guests": _("Paid for")}
+        widgets = {"covered_guests": forms.CheckboxSelectMultiple, "notes": forms.Textarea(attrs={"rows": 2})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -195,6 +219,8 @@ class PaymentForm(forms.ModelForm):
         self.fields["currency"].choices = choices
         if not self.instance.pk and "currency" not in (kwargs.get("initial") or {}):
             self.initial["currency"] = choices[0][0]
+        if self.instance.pk:
+            self.initial["status"] = self.instance.status
         event_id = self.instance.gift.group.event_id
         self.fields["payer"].queryset = Guest.objects.filter(
             group__event_id=event_id,

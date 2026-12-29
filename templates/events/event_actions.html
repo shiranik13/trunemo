@@ -50,9 +50,10 @@
         {% if is_filtered %}
             <p class="gift-results">
                 {% translate "Matching gifts" %}: <strong>{{ gifts|length }}</strong>
-                · {% translate "Total for matching gifts" %}: <strong>{% include "events/currency_amounts.html" with amounts=results_totals only %}</strong>
+                · {% translate "Received for matching gifts" %}: <strong>{% include "events/currency_amounts.html" with amounts=results_totals only %}</strong>
             </p>
         {% endif %}
+        {% if pending_totals %}<p class="gift-results">{% translate "Pending receipt" %}: <strong>{% include "events/currency_amounts.html" with amounts=pending_totals only %}</strong></p>{% endif %}
         <ul class="records">
             {% for gift in gifts %}
                 <li>
@@ -60,10 +61,11 @@
                         <span class="group-avatar avatar--{{ gift.group.icon|default:'family' }}" aria-hidden="true"></span>
                         <div class="record-text">
                             <a class="record-title money" href="{% url 'gift_detail' event.pk gift.pk %}">{% include "events/currency_amounts.html" with amounts=gift.currency_totals only %}</a>
+                            {% if gift.pending_currency_totals %}<span class="muted">{% translate "Pending receipt" %}: {% include "events/currency_amounts.html" with amounts=gift.pending_currency_totals only %}</span>{% endif %}
                             {% if gift.description %}<span class="muted">{{ gift.description }}</span>{% endif %}
                             <span class="muted">{{ gift.group }}</span>
                             {% for payment in gift.payments.all %}
-                                <span class="muted">{{ payment.payer }} · {{ payment.get_method_display }}</span>
+                                <span class="muted">{{ payment.payer }} · {{ payment.method_label }} · {{ payment.get_status_display }}</span>
                             {% endfor %}
                         </div>
                     </div>

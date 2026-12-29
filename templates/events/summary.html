@@ -4,9 +4,10 @@
     <div class="total-card">
         <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wallet"/></svg> {{ total_label|default:fallback_label }}</div>
         <p class="amount">{% include "events/currency_amounts.html" with amounts=total only %}</p>
-        <p class="total-caption">{% translate "Across all recorded payments" %}</p>
+        <p class="total-caption">{% translate "Received payments only" %}</p>
         {% include "events/mascot.html" with pose="report" only %}
     </div>
+    {% if pending_total %}<div class="total-card"><div class="eyebrow">{% translate "Pending receipt" %}</div><p class="amount">{% include "events/currency_amounts.html" with amounts=pending_total only %}</p><p class="total-caption">{% translate "Not included in received totals" %}</p></div>{% endif %}
     <div class="panel breakdown-card">
         <h2>{% translate "Payment breakdown" %}</h2>
         {% if breakdown %}
