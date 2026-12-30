@@ -37,7 +37,7 @@ class GuestExportTests(TestCase):
         self.assertEqual(summary["C10"].value, 2)
         self.assertEqual(summary["C11"].value, 3)
         self.assertEqual(summary["C8"].value, datetime(2027, 4, 15))
-        self.assertEqual(sheet.freeze_panes, "D9")
+        self.assertIsNone(sheet.freeze_panes)
         self.assertEqual(sheet.auto_filter.ref, "B8:E10")
 
     def test_duplicate_names_still_count_as_separate_guests(self):
@@ -60,7 +60,9 @@ class GuestExportTests(TestCase):
                 self.assertEqual(workbook.sheetnames, names)
                 for sheet in workbook:
                     self.assertEqual(sheet.sheet_view.rightToLeft, lang == "he")
-                    self.assertEqual(sheet["B3"].value, sheet.title)
+                    self.assertEqual(sheet["B2"].value, sheet.title)
+                    self.assertEqual(sheet["B3"].value, self.event.name)
+                    self.assertIsNone(sheet.freeze_panes)
                 sheet = workbook.worksheets[0]
                 self.assertEqual(sheet["D8"].value, guest_header)
                 self.assertEqual(sheet["E9"].value, self.group.notes)
@@ -77,8 +79,8 @@ class GuestExportTests(TestCase):
         self.event.save()
         workbook = self.export()
         for sheet in workbook:
-            self.assertEqual(sheet["B2"].value, "=SUM(1,2)")
-            self.assertEqual(sheet["B2"].data_type, "s")
+            self.assertEqual(sheet["B3"].value, "=SUM(1,2)")
+            self.assertEqual(sheet["B3"].data_type, "s")
             self.assertFalse(any(cell.data_type == "f" for cells in sheet for cell in cells))
         sheet = workbook.worksheets[0]
         self.assertEqual(sheet["B9"].data_type, "s")

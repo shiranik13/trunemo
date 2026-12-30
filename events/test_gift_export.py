@@ -47,7 +47,7 @@ class GiftExportTests(TestCase):
         self.assertTrue(grouped["H9"].value.startswith("=SUMIFS("))
         self.assertIn("$C9", grouped["H9"].value)
         self.assertEqual(grouped["C9"].hyperlink.target, "#'Payment details'!C9")
-        self.assertEqual(details.freeze_panes, "E9")
+        self.assertIsNone(details.freeze_panes)
         self.assertEqual(details.auto_filter.ref, "B8:K10")
         self.assertEqual(details["K10"].alignment.wrap_text, True)
         self.assertEqual(len(details.data_validations.dataValidation), 1)
@@ -125,7 +125,9 @@ class GiftExportTests(TestCase):
                 self.assertEqual(workbook.sheetnames, names)
                 for sheet in workbook:
                     self.assertEqual(sheet.sheet_view.rightToLeft, language == "he")
-                    self.assertEqual(sheet["B3"].value, sheet.title)
+                    self.assertEqual(sheet["B2"].value, sheet.title)
+                    self.assertEqual(sheet["B3"].value, self.event.name)
+                    self.assertIsNone(sheet.freeze_panes)
                 details = workbook.worksheets[2]
                 self.assertEqual(details["E9"].alignment.readingOrder, 2 if language == "he" else 0)
                 self.assertGreater(details.row_dimensions[9].height, 26)

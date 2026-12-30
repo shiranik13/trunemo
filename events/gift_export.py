@@ -16,7 +16,7 @@ from .queries import filter_payments
 
 HEADER_ROW = 8
 FIRST_ROW = 9
-INK, SAGE, PALE = "3B4834", "E3EADB", "F6F1E7"
+INK, SAGE, PALE = "3B4834", "DDE5DF", "F6F1E7"
 MONEY = '#,##0.00;[Red](#,##0.00);0.00'
 
 
@@ -49,12 +49,37 @@ def banner(sheet, number, value, end, *, size=10, fill=None):
     sheet.merge_cells(start_row=number, start_column=2, end_row=number, end_column=end)
     cell = sheet.cell(number, 2)
     text(cell, value)
-    cell.font = Font(name="Arial", size=size, bold=size >= 14, color=INK)
-    cell.alignment = Alignment(horizontal="right" if get_language_bidi() else "left", vertical="center", wrap_text=True)
+    cell.font = Font(name="Arial", size=size, bold=size >= 14 or bool(fill), color=INK)
+    cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True,
+                               readingOrder=2 if get_language_bidi() else 0)
     if fill:
+        sheet.row_dimensions[number].height = 28
         for cells in sheet.iter_rows(min_row=number, max_row=number, min_col=2, max_col=end):
             for item in cells:
                 item.fill = PatternFill("solid", fgColor=fill)
+                item.border = Border(bottom=Side(style="medium", color="BDCBB2"))
+
+
+def report_heading(sheet, event, scope, end, note=""):
+    """One bounded header, aligned to the table, without floating metrics."""
+    for cells in sheet.iter_rows(min_row=1, max_row=7, min_col=2, max_col=end):
+        for cell in cells:
+            cell.fill = PatternFill("solid", fgColor="FAFBF7")
+    banner(sheet, 1, "Trunemo", end, fill=SAGE)
+    banner(sheet, 2, sheet.title, end, size=20)
+    banner(sheet, 3, event.name, end, size=12)
+    banner(sheet, 5, scope, end, size=11)
+    if note:
+        banner(sheet, 6, note, end)
+    for number, height in [(1, 26), (2, 36), (3, 27), (4, 3), (5, 26), (6, 28 if note else 3), (7, 3)]:
+        sheet.row_dimensions[number].height = height
+    edge = Side(style="thin", color="BDCBB2")
+    for number in range(1, 8):
+        for column in range(2, end + 1):
+            sheet.cell(number, column).border = Border(
+                top=edge if number == 1 else Side(), bottom=edge if number == 7 else Side(),
+                left=edge if column == 2 else Side(), right=edge if column == end else Side())
+    sheet.freeze_panes = None
 
 
 def prepare(sheet, event, scope, widths, note):
@@ -62,18 +87,11 @@ def prepare(sheet, event, scope, widths, note):
     sheet.sheet_view.showGridLines = False
     sheet.sheet_view.zoomScale = 100
     sheet.column_dimensions["A"].width = 2
+    sheet.column_dimensions["A"].hidden = True
     for index, width in enumerate(widths, 2):
         sheet.column_dimensions[get_column_letter(index)].width = width
     end = len(widths) + 1
-    banner(sheet, 2, event.name, end, size=16)
-    for cells in sheet.iter_rows(min_row=2, max_row=2, min_col=2, max_col=end):
-        for cell in cells:
-            cell.border = Border(bottom=Side(style="thin", color="D8DFD2"))
-    banner(sheet, 3, sheet.title, end)
-    banner(sheet, 5, scope, end, fill=SAGE)
-    banner(sheet, 6, note, end)
-    for number, height in [(2, 36), (3, 22), (4, 9), (5, 34), (6, 36)]:
-        sheet.row_dimensions[number].height = height
+    report_heading(sheet, event, scope, end, note)
     sheet.page_setup.orientation = "landscape"
     sheet.page_setup.paperSize = sheet.PAPERSIZE_A3
     sheet.page_setup.fitToWidth = 1
@@ -85,16 +103,19 @@ def prepare(sheet, event, scope, widths, note):
 def headers(sheet, number, labels):
     row(sheet, number, labels, fill=SAGE, bold=True)
     for cell in sheet[number][1:len(labels) + 1]:
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-        cell.border = Border(bottom=Side(style="thin", color="D8DFD2"))
+        cell.fill = PatternFill("solid", fgColor=SAGE)
+        cell.font = Font(name="Arial", size=11, bold=True, color=INK)
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True,
+                                   readingOrder=2 if get_language_bidi() else 0)
+        cell.border = Border(bottom=Side(style="medium", color="BDCBB2"))
     sheet.row_dimensions[number].height = max(34, sheet.row_dimensions[number].height)
 
 
 def finish_table(sheet, end, last):
     sheet.auto_filter.ref = f"B{HEADER_ROW}:{get_column_letter(end)}{max(HEADER_ROW, last)}"
-    sheet.freeze_panes = f"E{FIRST_ROW}"
-    sheet.print_title_rows = f"1:{HEADER_ROW}"
-    sheet.print_area = f"B2:{get_column_letter(end)}{max(FIRST_ROW, last)}"
+    sheet.freeze_panes = None
+    sheet.print_title_rows = f"{HEADER_ROW}:{HEADER_ROW}"
+    sheet.print_area = f"B1:{get_column_letter(end)}{max(FIRST_ROW, last)}"
     style_records(sheet, FIRST_ROW, last, end, group_column=3)
 
 
@@ -239,6 +260,23 @@ def build_event_workbook(event, gifts, method="", currency="", *, scope=None):
                       _("Payments in report"), len(payments), _("Groups in report"), len({part.gift.group_id for part in payments})], fill=PALE, bold=True)
     row(summary, 11, [_("Unique assigned guests"), len({guest.pk for people in coverage.values() for guest in people}),
                       _("Unassigned payments"), sum(not people for people in coverage.values()), None, None])
+    summary.row_dimensions[9].hidden = True
+    for number in (8, 10, 11):
+        style_records(summary, number, number, 7)
+        summary.row_dimensions[number].height = max(40, summary.row_dimensions[number].height)
+        for column in range(2, 8):
+            summary.cell(number, column).alignment = Alignment(
+                horizontal="center", vertical="center", wrap_text=True,
+                readingOrder=2 if get_language_bidi() else 0)
+        for column in (3, 5, 7):
+            cell = summary.cell(number, column)
+            cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True,
+                                       readingOrder=2 if get_language_bidi() else 0)
+            if number != 8 and cell.value is not None:
+                cell.font = Font(name="Arial", size=14, bold=True, color=INK)
+    summary.merge_cells("C8:D8")
+    summary.merge_cells("F8:G8")
+    summary.merge_cells("E11:G11")
     banner(summary, 13, _("Amounts by currency"), 7, fill=SAGE)
     headers(summary, 14, [_("Currency"), _("Received"), _("Pending receipt"), _("Recorded total"),
                           _("Received payments"), _("Pending payments")])
@@ -259,15 +297,22 @@ def build_event_workbook(event, gifts, method="", currency="", *, scope=None):
 
     heading = max(18, 17 + len(codes))
     banner(summary, heading, _("Payment breakdown"), 7, fill=SAGE)
-    headers(summary, heading + 1, [_("Payment method"), _("Currency"), _("Received"), _("Pending receipt")])
+    headers(summary, heading + 1, [_("Payment method"), _("Currency"), _("Received"), "", _("Pending receipt"), ""])
+    summary.merge_cells(start_row=heading + 1, start_column=4, end_row=heading + 1, end_column=5)
+    summary.merge_cells(start_row=heading + 1, start_column=6, end_row=heading + 1, end_column=7)
     methods = list(dict.fromkeys((part.method_label, part.currency) for part in payments))
     for index, (label, code) in enumerate(methods, heading + 2):
-        row(summary, index, [label, code, None, None], fill="FFFFFF" if index % 2 else "F7F9F5")
-        for column in ("D", "E"):
+        row(summary, index, [label, code, None, None, None, None], fill="FFFFFF" if index % 2 else "F7F9F5")
+        summary.merge_cells(start_row=index, start_column=4, end_row=index, end_column=5)
+        summary.merge_cells(start_row=index, start_column=6, end_row=index, end_column=7)
+        for column in ("D", "F"):
             formula(summary, f"{column}{index}", payment_sum(details, last, f"$C{index}", f"{column}" + "$" + str(heading + 1), method=label))
-    style_records(summary, heading + 2, heading + 1 + len(methods), 5)
+    style_records(summary, heading + 2, heading + 1 + len(methods), 7)
     bottom = heading + len(methods) + 3
     banner(summary, bottom, _("Change amounts and statuses in Payment details to update the monetary summaries. Changes are not saved to the website."), 7)
     summary.row_dimensions[bottom].height = 36
-    summary.print_area = f"B2:G{bottom}"
+    for number in range(8, bottom):
+        if all(summary.cell(number, column).value is None for column in range(2, 8)):
+            summary.row_dimensions[number].hidden = True
+    summary.print_area = f"B1:G{bottom}"
     return workbook
