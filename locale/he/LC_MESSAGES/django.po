@@ -1108,3 +1108,6 @@ msgstr "שמות האורחים"
 
 msgid "Event details and guest counts."
 msgstr "פרטי האירוע ומספר האורחים."
+
+msgid "When it was time to work on the design, I reached out to <a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Nofar Leibovici</a>, who designed the site's user interface."
+msgstr "בשלב העיצוב פניתי ל<a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">נופר לייבוביץ</a>, והיא זו שעיצבה את ממשק המשתמש של האתר."
