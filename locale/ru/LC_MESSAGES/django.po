@@ -1116,3 +1116,15 @@ msgstr "Изменение сумм и статусов на листе «Дет
 
 msgid "Choose a status from the list."
 msgstr "Выберите статус из списка."
+
+msgid "%(guests)s guests in %(groups)s groups."
+msgstr "%(guests)s гостей в %(groups)s группах."
+
+msgid "One row per group. Each guest is listed on a separate line."
+msgstr "Каждая группа занимает отдельную строку. Имена гостей перечислены по одному в строке."
+
+msgid "Guest names"
+msgstr "Имена гостей"
+
+msgid "Event details and guest counts."
+msgstr "Данные события и количество гостей."

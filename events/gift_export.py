@@ -98,7 +98,7 @@ def finish_table(sheet, end, last):
     style_records(sheet, FIRST_ROW, last, end, group_column=3)
 
 
-def style_records(sheet, first, last, end, *, group_column=None):
+def style_records(sheet, first, last, end, *, group_column=None, row_border="thin"):
     """Keep each record readable across long names, notes and split payments."""
     previous_group = None
     for index in range(first, last + 1):
@@ -109,7 +109,7 @@ def style_records(sheet, first, last, end, *, group_column=None):
             cell.fill = PatternFill("solid", fgColor="FFFFFF" if index % 2 else "EEF3E8")
             cell.border = Border(
                 top=Side(style="medium", color="B9C7AF") if starts_group else Side(),
-                bottom=Side(style="thin", color="CBD5C2"),
+                bottom=Side(style=row_border, color="CBD5C2"),
                 left=Side(style="thin", color="E0E6DA"),
                 right=Side(style="thin", color="E0E6DA"),
             )

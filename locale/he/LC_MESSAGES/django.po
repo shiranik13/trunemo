@@ -1096,3 +1096,15 @@ msgstr "עריכת סכומים וסטטוסים בגיליון פירוט תש�
 
 msgid "Choose a status from the list."
 msgstr "בחרו סטטוס מהרשימה."
+
+msgid "%(guests)s guests in %(groups)s groups."
+msgstr "%(guests)s אורחים ב-%(groups)s קבוצות."
+
+msgid "One row per group. Each guest is listed on a separate line."
+msgstr "כל קבוצה בשורה משלה, וכל שם בשורה נפרדת בתוך הקבוצה."
+
+msgid "Guest names"
+msgstr "שמות האורחים"
+
+msgid "Event details and guest counts."
+msgstr "פרטי האירוע ומספר האורחים."

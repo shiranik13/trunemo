@@ -77,8 +77,8 @@ class TrunemoTests(TestCase):
         workbook = load_workbook(BytesIO(b"".join(response.streaming_content)))
         self.assertEqual(workbook.sheetnames, ["רשימת אורחים", "סיכום אירוע"])
         self.assertTrue(all(sheet.sheet_view.rightToLeft for sheet in workbook))
-        self.assertEqual(list(workbook.worksheets[0].values)[1:], [("Family", "Ari", "Needs a high chair")])
-        self.assertEqual(workbook.worksheets[1]["B6"].value, 1)
+        self.assertEqual(list(workbook.worksheets[0].iter_rows(min_row=9, min_col=2, max_col=5, values_only=True)), [("Family", 1, "Ari", "Needs a high chair")])
+        self.assertEqual(workbook.worksheets[1]["C11"].value, 1)
 
     def test_group_icon_picker_saves_manual_and_distinct_automatic_icons(self):
         owner = get_user_model().objects.create_user(username="icon-test")
