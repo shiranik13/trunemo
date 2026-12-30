@@ -275,40 +275,9 @@ input:not([type="checkbox"]):not([type="hidden"]), select { padding: .55rem .65r
     flex: none;
     width: 3.75rem;
     aspect-ratio: 1;
-    background: url("portraits/family.png") var(--avatar-x, 0%) var(--avatar-y, 0%) / var(--avatar-size, 100%) auto no-repeat;
+    background: url("group-portraits/family.webp") center / contain no-repeat;
 }
 .icon-choice-tile .group-avatar { width: min(100%, 4.35rem); }
-.avatar--couple { background-image: url("portraits/couple.png"); }
-.avatar--family { background-image: url("portraits/family.png"); }
-.avatar--friends { background-image: url("portraits/friends.png"); }
-.avatar--grandfather { background-image: url("portraits/grandfather.png"); }
-.avatar--grandmother { background-image: url("portraits/grandmother.png"); }
-.avatar--grandparents { background-image: url("portraits/grandparents.png"); }
-.avatar--gentleman { background-image: url("portraits/gentleman.png"); }
-.avatar--lady { background-image: url("portraits/lady.png"); }
-.avatar--best-friends { background-image: url("portraits/best-friends.png"); }
-.avatar--two-grooms, .avatar--two-brides, .avatar--boy,
-.avatar--girl, .avatar--young-woman, .avatar--tattoo,
-.avatar--pride, .avatar--chef, .avatar--musician {
-    --avatar-ratio: 1;
-    --avatar-size: 300%;
-    background-image: url("group-avatars-extra.png");
-}
-.avatar--two-brides, .avatar--young-woman, .avatar--chef { --avatar-x: 50%; }
-.avatar--boy, .avatar--tattoo, .avatar--musician { --avatar-x: 100%; }
-.avatar--girl, .avatar--young-woman, .avatar--tattoo { --avatar-y: 50%; }
-.avatar--pride, .avatar--chef, .avatar--musician { --avatar-y: 100%; }
-.avatar--two-moms, .avatar--two-dads, .avatar--dad-daughter,
-.avatar--mom-son, .avatar--twins, .avatar--generations,
-.avatar--siblings, .avatar--big-family {
-    --avatar-ratio: 1;
-    --avatar-size: 300%;
-    background-image: url("group-avatars-families.png");
-}
-.avatar--two-dads, .avatar--twins { --avatar-x: 50%; }
-.avatar--dad-daughter, .avatar--generations, .avatar--big-family { --avatar-x: 100%; }
-.avatar--mom-son, .avatar--twins, .avatar--generations { --avatar-y: 50%; }
-.avatar--siblings, .avatar--big-family { --avatar-y: 100%; }
 #group-setup [hidden] { display: none; }
 :is(input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"]) { caret-color: auto; }
 #group-setup [data-payment-heading] { margin-block: 1.25rem 1rem; }

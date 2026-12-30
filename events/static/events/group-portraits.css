@@ -1,4 +1,4 @@
-/* Ten generated human portraits; legacy values retain compatible artwork. */
+/* Human portraits only; legacy saved values retain compatible artwork. */
 .group-avatar[class*="avatar--"] { background-image: url("group-portraits/family.webp"); background-size: contain; background-position: center; background-repeat: no-repeat; filter: none; }
 .group-avatar.avatar--family { background-image: url("group-portraits/family.webp"); }
 .group-avatar.avatar--two-moms { background-image: url("group-portraits/two-moms.webp"); }
@@ -27,3 +27,31 @@
 .group-avatar.avatar--chef { background-image: url("group-portraits/tattoo.webp"); }
 .group-avatar.avatar--musician { background-image: url("group-portraits/tattoo.webp"); }
 .group-avatar.avatar--baby { background-image: url("group-portraits/mom-son.webp"); }
+.group-avatar:is(.avatar--man-kippah, .avatar--black-man, .avatar--older-man, .avatar--black-woman,
+    .avatar--women-couple, .avatar--men-couple, .avatar--older-woman, .avatar--older-couple) {
+    background-image: url("group-portraits/inclusive-portraits.webp");
+    background-size: 400% 200%;
+}
+.group-avatar.avatar--man-kippah { background-position: 0% 0%; }
+.group-avatar.avatar--black-man { background-position: 33.333333% 0%; }
+.group-avatar.avatar--older-man { background-position: 66.666667% 0%; }
+.group-avatar.avatar--black-woman { background-position: 100% 0%; }
+.group-avatar.avatar--women-couple { background-position: 0% 100%; }
+.group-avatar.avatar--men-couple { background-position: 33.333333% 100%; }
+.group-avatar.avatar--older-woman { background-position: 66.666667% 100%; }
+.group-avatar.avatar--older-couple { background-position: 100% 100%; }
+.group-avatar:is(.avatar--asian-woman, .avatar--mixed-couple) {
+    background-image: url("group-portraits/additional-portraits.webp");
+    background-size: 200% 100%;
+}
+.group-avatar.avatar--asian-woman { background-position: 0% 0%; }
+.group-avatar.avatar--mixed-couple { background-position: 100% 0%; }
+.group-avatar:is(.avatar--hijab-couple, .avatar--hijab-woman, .avatar--black-couple, .avatar--redhead-man, .avatar--fair-couple) {
+    background-image: url("group-portraits/expanded-portraits.webp");
+    background-size: 300% 200%;
+}
+.group-avatar.avatar--hijab-couple { background-position: 0% 0%; }
+.group-avatar.avatar--hijab-woman { background-position: 50% 0%; }
+.group-avatar.avatar--black-couple { background-position: 100% 0%; }
+.group-avatar.avatar--redhead-man { background-position: 0% 100%; }
+.group-avatar.avatar--fair-couple { background-position: 50% 100%; }

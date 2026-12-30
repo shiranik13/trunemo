@@ -74,7 +74,15 @@ class GroupForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        icons = [(value, label) for value, label in GuestGroup.Icon.choices if value in ("family", "two-moms", "two-dads", "dad-daughter", "mom-son", "twins", "generations", "friends", "lady", "tattoo")]
+        order = (
+            "family", "hijab-woman", "men-couple", "man-kippah", "black-couple",
+            "twins", "asian-woman", "older-man", "friends", "women-couple",
+            "mom-son", "mixed-couple", "older-woman", "two-dads", "redhead-man",
+            "older-couple", "dad-daughter", "black-man", "hijab-couple", "lady",
+            "fair-couple", "black-woman", "generations", "two-moms", "tattoo",
+        )
+        labels = dict(GuestGroup.Icon.choices)
+        icons = [(value, labels[value]) for value in order]
         self.fields["icon"].choices = [("", _("Automatic")), *icons]
         if self.instance.icon not in {value for value, label in icons}:
             self.initial["icon"] = ""

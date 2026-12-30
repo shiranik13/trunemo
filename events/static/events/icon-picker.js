@@ -7,6 +7,7 @@ for (const picker of document.querySelectorAll("[data-icon-picker]")) {
         const other = Math.floor(Math.random() * (index + 1));
         [suggestions[index], suggestions[other]] = [suggestions[other], suggestions[index]];
     }
+    for (const option of suggestions) picker.insertBefore(option, toggle);
 
     function showOptions(expanded) {
         const selected = suggestions.find((option) => option.querySelector("input").checked);

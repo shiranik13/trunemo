@@ -19,11 +19,19 @@ class InterfaceTests(TestCase):
                 self.assertNotContains(accessibility, 'data-accessibility-motion')
                 self.assertNotContains(accessibility, 'data-accessibility-contrast')
 
-    def test_picker_has_ten_portraits_and_every_asset_resolves(self):
+    def test_picker_portraits_have_resolvable_artwork(self):
         choices = [(key, label) for key, label in GroupForm().fields["icon"].choices if key]
-        self.assertEqual(len(choices), 10)
+        self.assertEqual(len(choices), 25)
+        new_portraits = {"man-kippah", "black-man", "older-man", "black-woman", "women-couple", "men-couple", "older-woman", "older-couple"}
+        self.assertTrue(new_portraits.issubset({key for key, _ in choices}))
         for key, label in choices:
-            self.assertTrue(finders.find(f"events/group-portraits/{key}.webp"), key)
+            if key in {"hijab-couple", "hijab-woman", "black-couple", "redhead-man", "fair-couple"}:
+                asset = "expanded-portraits"
+            elif key in {"asian-woman", "mixed-couple"}:
+                asset = "additional-portraits"
+            else:
+                asset = "inclusive-portraits" if key in new_portraits else key
+            self.assertTrue(finders.find(f"events/group-portraits/{asset}.webp"), key)
             self.assertNotIn("elephant", str(label).lower())
 
     def test_hebrew_profile_uses_hebrew_username_label(self):

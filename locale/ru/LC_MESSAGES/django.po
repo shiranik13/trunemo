@@ -1131,3 +1131,51 @@ msgstr "Данные события и количество гостей."
 
 msgid "When it was time to work on the design, I reached out to <a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Nofar Leibovici</a>, who designed the site's user interface."
 msgstr "За дизайном я обратилась к <a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Нофар Лейбовиц</a>. Именно она разработала интерфейс сайта."
+
+msgid "I ran a survey asking people who had recently gotten married how they kept track of their guests and gifts. Most were using Excel, so I decided to try building a simpler way to keep it all together."
+msgstr "Я провела опрос среди тех, кто недавно поженился, и спросила, как они вели учёт гостей и подарков. Большинство пользовались Excel, и я решила попробовать собрать всё в одном удобном месте."
+
+msgid "Man wearing a kippah"
+msgstr "Мужчина в кипе"
+
+msgid "Black man"
+msgstr "Темнокожий мужчина"
+
+msgid "Older man"
+msgstr "Пожилой мужчина"
+
+msgid "Black woman"
+msgstr "Темнокожая женщина"
+
+msgid "Two women together"
+msgstr "Пара женщин"
+
+msgid "Two men together"
+msgstr "Пара мужчин"
+
+msgid "Older woman"
+msgstr "Пожилая женщина"
+
+msgid "Older couple"
+msgstr "Пожилая пара"
+
+msgid "Asian woman"
+msgstr "Азиатская женщина"
+
+msgid "Couple without children"
+msgstr "Пара без детей"
+
+msgid "Couple with a woman wearing a hijab"
+msgstr "Пара с женщиной в хиджабе"
+
+msgid "Woman wearing a hijab"
+msgstr "Женщина в хиджабе"
+
+msgid "Black couple"
+msgstr "Темнокожая пара"
+
+msgid "Red-haired man"
+msgstr "Рыжеволосый мужчина"
+
+msgid "Fair-skinned couple"
+msgstr "Светлокожая пара"

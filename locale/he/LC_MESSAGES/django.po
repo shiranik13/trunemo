@@ -1111,3 +1111,51 @@ msgstr "פרטי האירוע ומספר האורחים."
 
 msgid "When it was time to work on the design, I reached out to <a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Nofar Leibovici</a>, who designed the site's user interface."
 msgstr "בשלב העיצוב פניתי ל<a href=\"%(designer_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">נופר לייבוביץ</a>, והיא זו שעיצבה את ממשק המשתמש של האתר."
+
+msgid "I ran a survey asking people who had recently gotten married how they kept track of their guests and gifts. Most were using Excel, so I decided to try building a simpler way to keep it all together."
+msgstr "העברתי סקר בקרב אנשים שהתחתנו לאחרונה ושאלתי איך הם עקבו אחרי האורחים והמתנות. רובם השתמשו באקסל, אז החלטתי לנסות לבנות מקום שיהיה נוח לרכז בו את הכול."
+
+msgid "Man wearing a kippah"
+msgstr "גבר עם כיפה"
+
+msgid "Black man"
+msgstr "גבר שחור"
+
+msgid "Older man"
+msgstr "גבר מבוגר"
+
+msgid "Black woman"
+msgstr "אישה שחורה"
+
+msgid "Two women together"
+msgstr "זוג נשים"
+
+msgid "Two men together"
+msgstr "זוג גברים"
+
+msgid "Older woman"
+msgstr "אישה מבוגרת"
+
+msgid "Older couple"
+msgstr "זוג מבוגר"
+
+msgid "Asian woman"
+msgstr "אישה אסייתית"
+
+msgid "Couple without children"
+msgstr "זוג ללא ילדים"
+
+msgid "Couple with a woman wearing a hijab"
+msgstr "זוג עם אישה בחיג׳אב"
+
+msgid "Woman wearing a hijab"
+msgstr "אישה עם חיג׳אב"
+
+msgid "Black couple"
+msgstr "זוג שחור"
+
+msgid "Red-haired man"
+msgstr "גבר ג׳ינג׳י"
+
+msgid "Fair-skinned couple"
+msgstr "זוג בהיר עור"

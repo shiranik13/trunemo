@@ -93,8 +93,15 @@ class TrunemoTests(TestCase):
         icons = dict(event.groups.values_list("name", "icon"))
         self.assertEqual(icons["Friends"], "friends")
         self.assertEqual(len(set(icons.values())), 3)
+        response = self.client.post(url, {
+            "name": "New portrait", "icon": "women-couple", "guests-TOTAL_FORMS": "1",
+            "guests-INITIAL_FORMS": "0", "guests-0-name": "Noa",
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(event.groups.get(name="New portrait").icon, "women-couple")
         detail = self.client.get(reverse("event_detail", args=[event.pk]))
         self.assertContains(detail, 'avatar--friends')
+        self.assertContains(detail, 'avatar--women-couple')
 
     def test_create_event_with_split_gift_and_export(self):
         response = self.client.post(reverse("signup"), {
